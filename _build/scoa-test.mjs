@@ -32,9 +32,14 @@ for (const [lv, min] of [[null, 3], ['mid', 2], ['all', 1]]) {
   const cats = await (await p.click('#btnFields'), p.locator('#fieldsList .field-row').count());
   for (let c = 0; c < cats; c++) {
     await p.locator('#fieldsList .field-row').nth(c).click();
-    const t = await p.locator('#fieldsList .field-meta').allTextContents(); if (!t.length || t.some((x) => /^0問/.test(x))) ng('0問の小分野 ' + t);
+    const t = await p.locator('#fieldsList .field-meta').allTextContents(); const names = await p.locator('#fieldsList .field-name').allTextContents(), cat = await p.textContent('#fieldsTitle');
+    names.forEach((s, i) => { const all = [...Q.values()].filter((q) => q.cat === cat && q.sub === s), hi = all.filter((q) => q.lv >= 3).length, want = Math.max(hi, Math.min(10, all.length)); if (parseInt(t[i]) !== want) ng(`${cat} ${s} ${t[i]}（期待 ${want}問）`); });
     await p.click('#fieldsBack');
   }
+}
+{
+  const p = await open(old()); await p.click('#btnFields'); await p.click('#fieldsList .field-row:has-text("英語")'); await p.click('#fieldsList .field-row:has-text("会話表現")');
+  const ids = (await st(p)).resume.ids; if (ids.length < Math.min(10, [...Q.values()].filter((q) => q.sub === '会話表現').length) || new Set(ids).size !== ids.length) ng('会話表現 ' + ids.length + '問');
 }
 // 3. 更新前の「前回の続き」（基礎の問題を含む）が、そのまま再開できる。難易度の選択は残る
 {
@@ -43,7 +48,8 @@ for (const [lv, min] of [[null, 3], ['mid', 2], ['all', 1]]) {
   if (!/2\/5/.test(await p.textContent('#btnResume'))) ng('再開の表示'); await p.click('#btnResume');
   if ((await p.textContent('#opts')).indexOf(Q.get(ids[2]).o[0].replace(/[【】]/g, '')) < 0) ng('再開した問題が違う');
 }
-{ const p = await open(old()); await p.click('#homeLevel [data-val="mid"]'); await p.waitForTimeout(300); await p.reload(); if ((await p.textContent('#homeLevel .active')) !== '標準以上') ng('難易度が保存されない'); }
+{ const p = await open(old()); await p.click('#homeLevel [data-val="mid"]'); const saved = await st(p), p2 = await open(saved); // 負荷がかかると再読み込みに書き込みが間に合わないので、保存された内容を新しい画面で開いて確かめる
+  if (saved.settings.level !== 'mid' || (await p2.textContent('#homeLevel .active')) !== '標準以上') ng('難易度が保存されない'); }
 // 4. 不正解のとき、上に出る正解の記号が、画面で「正解」の付いた選択肢と一致する
 {
   const p = await open(old()); await p.click('#btnMini20');

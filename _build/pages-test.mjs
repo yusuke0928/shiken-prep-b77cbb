@@ -37,8 +37,9 @@ for (const [at, want] of [['2026-12-25T10:00:00+09:00', ['申込締切12日', 'S
 // 3. チェックとメモが保存され、柏原市ページの記録と混ざらない
 jobs.push(async () => {
   const p = await open('higashiosaka-mensetsu.html'); await p.evaluate(() => { document.querySelector('details.qa').open = true; });
-  await p.fill('#memo-a1', '現場'); await p.check('.chk >> nth=0'); await p.check('#factList input >> nth=0'); await p.waitForTimeout(400); await p.reload();
-  const r = await p.evaluate(() => [document.getElementById('memo-a1').value, document.querySelector('.chk').checked, document.querySelector('#factList input').checked, document.getElementById('count').textContent, Object.keys(localStorage).join()]);
+  await p.fill('#memo-a1', '現場'); await p.check('.chk >> nth=0'); await p.check('#factList input >> nth=0'); const saved = await p.evaluate(() => localStorage.getItem('higashiosaka-mensetsu-v1'));
+  const c2 = await br.newContext(); await c2.addInitScript((v) => localStorage.setItem('higashiosaka-mensetsu-v1', v), saved); const p2 = await c2.newPage(); await p2.goto(U('higashiosaka-mensetsu.html'));
+  const r = await p2.evaluate(() => [document.getElementById('memo-a1').value, document.querySelector('.chk').checked, document.querySelector('#factList input').checked, document.getElementById('count').textContent, Object.keys(localStorage).join()]);
   if (r[0] !== '現場' || !r[1] || !r[2] || r[3] !== '1 / 62' || r[4] !== 'higashiosaka-mensetsu-v1') ng('保存 ' + JSON.stringify(r)); await p.context().close();
 });
 // 4. 模擬面接が最後まで動き、必ず出す質問が入る
@@ -46,6 +47,18 @@ jobs.push(async () => {
   const p = await open('higashiosaka-mensetsu.html'); await p.click('#mStart'); const qs = [];
   for (let i = 0; i < 12; i++) { qs.push(await p.textContent('#mQ')); await p.click('#mShow'); if (!(await p.textContent('#mAns'))) ng('回答例が空'); await p.click('#mNext'); }
   if (new Set(qs).size !== 12 || !qs.some((q) => /なぜ東大阪市を志望/.test(q)) || !qs.some((q) => /参集/.test(q))) ng('模擬面接の質問 ' + qs); if (await p.locator('#mList li').count() !== 12) ng('模擬面接の結果'); await p.context().close();
+});
+jobs.push(async () => {
+  const c = await br.newContext(); const p = await c.newPage(); await p.clock.install({ time: new Date('2027-01-30T20:00:00+09:00') }); await p.goto(U('higashiosaka-mensetsu.html'));
+  await p.click('#mStart'); await p.clock.fastForward(45000); await p.click('#mShow'); await p.clock.fastForward(60000); await p.click('#mNext'); await p.click('#mStop');
+  if (!/45秒/.test(await p.textContent('#mSum'))) ng('回答例を読む時間が入る ' + await p.textContent('#mSum')); await c.close();
+});
+// 開いたまま日付が変わったら、戻ったときに表示が変わる
+jobs.push(async () => {
+  const c = await br.newContext({ timezoneId: 'Asia/Tokyo' }); const p = await c.newPage(); await p.clock.setFixedTime(new Date('2027-01-06T17:00:00+09:00')); await p.goto(U('index.html')); await p.clock.setFixedTime(new Date('2027-01-08T09:00:00+09:00'));
+  await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const r = await p.evaluate(() => [document.getElementById('countLabel0').textContent, document.querySelectorAll('.plan-step').length, document.querySelector('.plan-step[open] summary').textContent]);
+  if (!/SCOA/.test(r[0]) || r[1] !== 5 || !/^1\/7/.test(r[2])) ng('日付が変わった後の表示 ' + r); await c.close();
 });
 // 5. 討論の練習：全段階が指定の時間に合う。画面を閉じている間に過ぎた段階は飛ばす
 for (const len of ['30', '40', '60']) jobs.push(async () => {

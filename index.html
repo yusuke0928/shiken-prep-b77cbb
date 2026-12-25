@@ -272,7 +272,7 @@
 
     <a class="tool-card" href="./higashiosaka-mensetsu.html">
       <div class="tool-head">
-        <span class="tool-tag">個別面接・配点が最大</span>
+        <span class="tool-tag">個別面接【200点】</span>
         <span class="tool-name">個別面接の想定問答</span>
       </div>
       <p class="tool-desc">62問すべてに回答例つき。最重要は「柏原市に住んでいるのに、なぜ東大阪市か」。模擬面接と、市の数字の確認表つき</p>
@@ -382,10 +382,12 @@ renderCountdown();
 var PLAN_KEY = 'higashiosaka-hub-v1';
 var PLAN = [
   { from:'2026-12-25', to:'2027-01-06', t:'〜1/6｜申し込みと、弱点さがし', items:[
-    ['a1','パソコンかスマホの<b>Chrome最新版</b>で事前登録 → <b>本登録</b>まで終える（要項では、IEとEdgeは不具合のおそれがあるとされ、Safariは推奨に書かれていません。このページの練習は今までどおりSafariで）'],
+    ['a1','パソコンかスマホの<b>Chrome最新版</b>で事前登録 → <b>本登録</b>まで終える。事前登録で決まる個人IDとパスワードは必ず控える（要項では、IEとEdgeは不具合のおそれがあるとされ、Safariは推奨に書かれていません。このページの練習は今までどおりSafariで）'],
     ['a2','本登録から24時間たっても完了メールが来なければ、人事課（06-4309-3116）に電話する'],
     ['a3','「city.higashiosaka.lg.jp」「cbt-s.com」「bsmrt.biz」からのメールを受け取れるようにする'],
-    ['a4','顔写真を用意する（3か月以内・GIFかJPEG・2MBまで）。志望動機などの入力欄があれば、面接の答えと同じ話にして控えを残す'],
+    ['a4','顔写真を用意する（3か月以内・上半身・正面・帽子なし。GIFかJPEG）。<b>横75〜360×縦100〜480ピクセル、2MBまで</b>なので、スマホで撮ったままでは大きすぎます。縮小してから登録する'],
+    ['a7','受験票を印刷できるようにしておく（コンビニの印刷でもよい）'],
+    ['a8','志望動機などの入力欄があれば、面接の答えと同じ話にして控えを残す'],
     ['a5','SCOAトレーナーのフル模試を1回、事務能力の6分野通しを1回。弱い分野を3つ決める'],
     ['a6','集団討論の「型」と「発言例」の◎を、声に出して読む'] ]},
   { from:'2027-01-07', to:'2027-01-09', t:'1/7〜1/9｜SCOAの予約', items:[
@@ -416,6 +418,7 @@ function renderPlan(){
   var now = new Date(), box = document.getElementById('planList');
   var last = new Date(PLAN[PLAN.length - 1].to + 'T23:59:59');
   document.getElementById('planCard').hidden = now > last;
+  box.textContent = '';
   PLAN.forEach(function(p, n){
     var past = now > new Date(p.to + 'T23:59:59'), cur = !past && (n === 0 || now > new Date(PLAN[n - 1].to + 'T23:59:59'));
     var d = document.createElement('details'); d.className = 'plan-step' + (past ? ' is-past' : ''); d.open = cur;
@@ -430,6 +433,10 @@ function renderPlan(){
   });
 }
 renderPlan();
+// 開いたまま日付が変わっても、戻ってきたときに今日の表示へ直す
+function refresh(){ if(document.visibilityState === 'visible'){ renderCountdown(); renderPlan(); } }
+document.addEventListener('visibilitychange', refresh);
+window.addEventListener('pageshow', refresh);
 
 /* ===================== ホーム画面に追加の案内 ===================== */
 var LS_KEY = 'kashiwara-hub-v1';

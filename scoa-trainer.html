@@ -1323,8 +1323,14 @@ var LEVEL_MIN = { all:1, mid:2, hard:3 };
 function levelMin(){ return LEVEL_MIN[S.settings.level] || LEVEL_MIN.hard; }
 function inLevel(q){ return (q.lv||1) >= levelMin(); }
 function byLevel(list){ return list.filter(inLevel); }
-// 小分野を選んだとき、その難易度の問題がなければ全部を出す（空にしない）
-function byLevelOrAll(list){ var f=byLevel(list); return f.length ? f : list; }
+// 小分野ごとの練習。その難易度の問題が10問に満たないときは、難しいほうから順に補う（数問で終わらないように）
+function byLevelOrAll(list){
+  var out=byLevel(list);
+  for(var lv=levelMin()-1; lv>=1 && out.length<10; lv--){
+    out = out.concat(pickN(list.filter(function(q){ return (q.lv||1)===lv; }), 10-out.length, null));
+  }
+  return out;
+}
 function buildRatioQueue(mix){
   var out=[];
   Object.keys(mix).forEach(function(cat){
@@ -1840,12 +1846,12 @@ function renderHome(){
 }
 
 var LEVEL_NOTE = {
-  hard:'難問と「やや難」だけを出します（{n}問）。本番が思ったより難しかったという声に合わせた設定です。歯が立たない分野は「標準以上」に下げて固めてください。',
+  hard:'難問と「やや難」だけを出します（{n}問）。本番が思ったより難しかったという声に合わせた設定です。分野別と苦手の練習では、10問に足りない分を一つ下の難しさから補います。歯が立たないときは「標準以上」に下げてください。',
   mid:'基礎を除いて出します（{n}問）。',
   all:'基礎から難問まで全部出します（{n}問）。'
 };
 function levelName(){ return LEVEL_MIN[S.settings.level] ? S.settings.level : 'hard'; }
-// 苦手な小分野の問題。小分野ごとに、選んだ難易度の問題がなければ全部を対象にする
+// 苦手な小分野の問題。小分野ごとに、選んだ難易度の問題が足りなければ補う
 function weakQuestions(weak){
   var out=[];
   weak.forEach(function(k){ out = out.concat(byLevelOrAll(Q_ALL.filter(function(q){ return subKey(q.cat,q.sub)===k; }))); });
