@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="柏原市対策">
+<meta name="apple-mobile-web-app-title" content="東大阪市対策">
 <meta name="theme-color" content="#0f1115">
 <meta name="color-scheme" content="dark light">
-<title>SCOAトレーナー｜柏原市役所 技術職</title>
+<title>SCOAトレーナー｜東大阪市 上級土木</title>
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -308,6 +308,11 @@
     touch-action:manipulation;user-select:none;cursor:pointer;background:var(--card);color:var(--ink-soft);
     border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:.82rem;min-height:44px;
   }
+  .level-card{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+  .level-title{font-weight:700;margin-bottom:8px}
+  .level-seg{justify-content:stretch}
+  .level-seg button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px}
+  .level-note{margin:8px 0 0;font-size:.875rem;line-height:1.6}
   .segmented button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
   .switch{position:relative;display:inline-block;width:46px;height:28px;flex:none}
   .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -335,14 +340,19 @@
     <header class="topbar">
       <a class="hub-top" href="./index.html">‹ 対策ハブ（トップ）へ戻る</a>
       <div class="brand">SCOA トレーナー</div>
-      <div class="brand-sub">柏原市役所 技術職（土木） 基礎能力検査対策</div>
+      <div class="brand-sub">東大阪市 上級土木 SCOA基礎能力検査対策</div>
       <div class="brand-ver">__APP_VERSION__</div>
     </header>
 
-    <div class="reminder-banner">
-      <p><b>今回（令和9年4月採用 追加試験）の第2次は「事務処理能力検査」です。</b>この420問（基礎能力検査向け）とは種類が違います。対策は事務能力トレーナーを優先してください。言語（対義語・類義語）と計算の練習にはこちらも使えます。</p>
-      <p style="margin:0"><a href="./scoa-jimu.html" style="color:var(--accent);font-weight:700">事務能力トレーナーを開く ›</a></p>
+    <div class="level-card">
+      <div class="level-title">出題の難易度</div>
+      <div class="segmented level-seg" id="homeLevel" data-key="level">
+        <button type="button" data-val="hard">難問</button><button type="button" data-val="mid">標準以上</button><button type="button" data-val="all">すべて</button>
+      </div>
+      <p class="level-note" id="levelNote"></p>
     </div>
+
+    <p class="hub-link" style="margin-top:0">事務能力検査の練習は <a href="./scoa-jimu.html">事務能力トレーナー ›</a></p>
 
     <div id="noBankNotice" class="no-bank" hidden>問題データが読み込まれていません。</div>
 
@@ -408,11 +418,11 @@
 
     <details class="home-disclaimer">
       <summary>この問題集について（必ず一度お読みください）</summary>
-      <p>収録している420問は、SCOAで公表されている出題尺度（言語・数理・論理・一般常識・基礎英語）をもとに作成した<b>練習用のオリジナル問題</b>です。<b>実際の試験問題ではありません。</b></p>
-      <p>「120問60分」「1問あたり30秒」「尺度別の配分（言語20・数理25・論理25・英語30・常識20）」は、SCOAの仕様として一般に知られている数字を採用したものです。<b>柏原市が公表しているものではありません。</b>市が公表しているのは「基礎能力検査（テストセンター方式）」と5つの尺度までです。</p>
-      <p>出題数・試験時間・実施方式は<b>年度や職種で変わることがあります</b>。次回の受験案内が公表されたら、必ずそちらで確認してください。</p>
-      <p>常識分野の制度や数値は改正されることがあります。収録内容は<b>2026年8月時点</b>のものです。</p>
-      <p class="dis-link">→ <a href="https://www.city.kashiwara.lg.jp/category/zokusei/saiyo/" rel="noopener">柏原市 採用・募集 一覧</a></p>
+      <p>収録している540問は、SCOAで公表されている出題尺度（言語・数理・論理・一般常識・基礎英語）をもとに作成した<b>練習用のオリジナル問題</b>です。<b>実際の試験問題ではありません。</b></p>
+      <p>「120問60分」「1問あたり30秒」「尺度別の配分（言語20・数理25・論理25・英語30・常識20）」は、SCOAの仕様として一般に知られている数字を採用したものです。<b>東大阪市が公表しているものではありません。</b>市の募集要項にあるのは「一般常識、基礎英語、長文読解、四則演算、論理的思考力等」という説明と、テストセンターで受けることまでです。</p>
+      <p>出題数・試験時間・実施方式は<b>年度や職種で変わることがあります</b>。必ず市の募集要項と、届く案内で確認してください。</p>
+      <p>常識分野の制度や数値は改正されることがあります。収録内容は<b>2026年12月時点</b>のものです。</p>
+      <p class="dis-link">→ <a href="https://www.city.higashiosaka.lg.jp/0000045533.html" rel="noopener">東大阪市 職員募集のページ</a></p>
     </details>
 
     <p class="hub-link"><a href="./index.html">‹ 対策ハブ（トップページ）へ戻る</a></p>
@@ -527,6 +537,12 @@
   </header>
   <div class="settings-wrap">
     <div class="setting-row">
+      <div class="setting-label">出題の難易度</div>
+      <div class="segmented" id="setLevel" data-key="level">
+        <button type="button" data-val="hard">難問</button><button type="button" data-val="mid">標準以上</button><button type="button" data-val="all">すべて</button>
+      </div>
+    </div>
+    <div class="setting-row">
       <div class="setting-label">制限秒数</div>
       <div class="segmented" id="setLimitSec" data-key="limitSec">
         <button type="button" data-val="20">20秒</button><button type="button" data-val="30">30秒</button><button type="button" data-val="45">45秒</button><button type="button" data-val="0">なし</button>
@@ -581,7 +597,7 @@ var HISTORY_MAX=3000;
 function isPlainObject(v){ return !!v && typeof v==='object' && !Array.isArray(v); }
 
 function defaultSettings(){
-  return { limitSec:30, timerOn:true, shuffleOpts:true, instantExp:true, theme:'dark', fontSize:'m' };
+  return { limitSec:30, timerOn:true, shuffleOpts:true, instantExp:true, theme:'dark', fontSize:'m', level:'hard' };
 }
 function defaultState(){
   return {
@@ -686,10 +702,18 @@ function pickN(list, n, weakSet){
   return n>0 ? sorted.slice(0,n) : sorted;
 }
 function byCat(cat){ return Q_ALL.filter(function(q){ return q.cat===cat; }); }
+// 出題の難易度。lv は 1=基礎 2=標準 3=やや難 4=難問。間違いノートと★は難易度に関係なく出す
+var LEVEL_MIN = { all:1, mid:2, hard:3 };
+function levelMin(){ return LEVEL_MIN[S.settings.level] || LEVEL_MIN.hard; }
+function inLevel(q){ return (q.lv||1) >= levelMin(); }
+function byLevel(list){ return list.filter(inLevel); }
+// 小分野を選んだとき、その難易度の問題がなければ全部を出す（空にしない）
+function byLevelOrAll(list){ var f=byLevel(list); return f.length ? f : list; }
 function buildRatioQueue(mix){
   var out=[];
   Object.keys(mix).forEach(function(cat){
-    var pool = byCat(cat);
+    var pool = byLevel(byCat(cat));
+    if(pool.length < mix[cat]) pool = byCat(cat);
     var picked = pickN(pool, mix[cat], null);
     out = out.concat(picked);
   });
@@ -1006,7 +1030,7 @@ function renderFeedback(ok, ms){
   var limitMs = S.settings.limitSec ? S.settings.limitSec*1000 : null;
   var overTxt = (limitMs && ms>limitMs) ? '（'+((ms-limitMs)/1000).toFixed(1)+'s 超過）' : '';
   var LETTERS=['A','B','C','D'];
-  verdict.textContent = (ok?'正解':'不正解（正解: '+LETTERS[currentQ.a]+'）') + '　'+(ms/1000).toFixed(1)+'s'+overTxt;
+  verdict.textContent = (ok?'正解':'不正解（正解: '+LETTERS[currentOptMap.indexOf(currentQ.a)]+'）') + '　'+(ms/1000).toFixed(1)+'s'+overTxt;
   fb.appendChild(verdict);
 
   var expWrap=document.createElement('div'); expWrap.className='fb-exp';
@@ -1172,7 +1196,9 @@ function renderHome(){
   }
 
   var weak = computeWeakSubs();
-  var weakCount = Q_ALL.filter(function(q){ return weak.has(subKey(q.cat,q.sub)); }).length;
+  var weakCount = weakQuestions(weak).length;
+  setSegValue('#homeLevel', levelName());
+  $('#levelNote').textContent = LEVEL_NOTE[levelName()].replace('{n}', byLevel(Q_ALL).length);
   $('#weakCountLabel').textContent = weak.size ? (weakCount+'問・'+weak.size+'分野') : '未判定（要50問）';
 
   var wrongList = Q_ALL.filter(function(q){ var st=S.stats[q.id]; return st && st.box===1 && st.ng>0; });
@@ -1197,6 +1223,18 @@ function renderHome(){
   renderAddToHome();
 }
 
+var LEVEL_NOTE = {
+  hard:'難問と「やや難」だけを出します（{n}問）。本番が思ったより難しかったという声に合わせた設定です。歯が立たない分野は「標準以上」に下げて固めてください。',
+  mid:'基礎を除いて出します（{n}問）。',
+  all:'基礎から難問まで全部出します（{n}問）。'
+};
+function levelName(){ return LEVEL_MIN[S.settings.level] ? S.settings.level : 'hard'; }
+// 苦手な小分野の問題。小分野ごとに、選んだ難易度の問題がなければ全部を対象にする
+function weakQuestions(weak){
+  var out=[];
+  weak.forEach(function(k){ out = out.concat(byLevelOrAll(Q_ALL.filter(function(q){ return subKey(q.cat,q.sub)===k; }))); });
+  return out;
+}
 $('#btnResume').addEventListener('click', function(){
   if(!S.resume) return;
   showView('quiz'); renderQuestion();
@@ -1204,7 +1242,7 @@ $('#btnResume').addEventListener('click', function(){
 $('#btnQuick10').addEventListener('click', function(){
   if(!Q_ALL.length) return;
   var weak = computeWeakSubs();
-  var list = pickN(Q_ALL, 10, weak);
+  var list = pickN(byLevel(Q_ALL), 10, weak);
   if(!list.length) return;
   startSession('quick10','さくっと10問', list.map(function(q){return q.id;}));
   showView('quiz'); renderQuestion();
@@ -1225,7 +1263,7 @@ $('#btnWeak').addEventListener('click', function(){
   var weak = computeWeakSubs();
   if(weak.size===0){ $('#weakGuide').hidden=false; return; }
   $('#weakGuide').hidden=true;
-  var candidates = Q_ALL.filter(function(q){ return weak.has(subKey(q.cat,q.sub)); });
+  var candidates = weakQuestions(weak);
   var list = sortByPriority(candidates, weak);
   if(!list.length) return;
   startSession('weak','苦手だけ集中', list.map(function(q){return q.id;}));
@@ -1292,7 +1330,7 @@ $('#btnResultHome').addEventListener('click', function(){ showView('home'); rend
 
 /* ===================== 分野別 ===================== */
 function startFieldSession(cat, sub){
-  var candidates = Q_ALL.filter(function(q){ return q.cat===cat && q.sub===sub; });
+  var candidates = byLevelOrAll(Q_ALL.filter(function(q){ return q.cat===cat && q.sub===sub; }));
   if(!candidates.length) return;
   var list = sortByPriority(candidates, null);
   startSession('field', '分野別：'+cat+'・'+sub, list.map(function(q){return q.id;}));
@@ -1311,7 +1349,7 @@ function renderFields(){
       var n = subs.reduce(function(s,a){return s+a.n;},0);
       var okN = subs.reduce(function(s,a){return s+a.ok;},0);
       var pct = n ? Math.round(okN/n*100) : null;
-      var count = Q_ALL.filter(function(q){return q.cat===cat;}).length;
+      var count = byLevel(Q_ALL.filter(function(q){return q.cat===cat;})).length;
       var row=document.createElement('button'); row.type='button'; row.className='field-row';
       var t=document.createElement('span'); t.className='field-name'; t.textContent=cat;
       var m=document.createElement('span'); m.className='field-meta';
@@ -1326,7 +1364,7 @@ function renderFields(){
     var subs = Object.keys(agg).map(function(k){return agg[k];}).filter(function(a){return a.cat===cat;})
       .sort(function(a,b){ return a.sub.localeCompare(b.sub,'ja'); });
     subs.forEach(function(a){
-      var count = Q_ALL.filter(function(q){return q.cat===a.cat && q.sub===a.sub;}).length;
+      var count = byLevelOrAll(Q_ALL.filter(function(q){return q.cat===a.cat && q.sub===a.sub;})).length;
       var pct = a.n ? Math.round(a.ok/a.n*100) : null;
       var row=document.createElement('button'); row.type='button';
       row.className='field-row'+(weak.has(subKey(a.cat,a.sub))?' is-weak':(a.n===0?' is-untouched':''));
@@ -1501,6 +1539,7 @@ function setSegValue(sel, val){
   $all(sel+' button').forEach(function(b){ b.classList.toggle('active', b.dataset.val===String(val)); });
 }
 function renderSettings(){
+  setSegValue('#setLevel', levelName());
   setSegValue('#setLimitSec', S.settings.limitSec);
   $('#setTimerOn').checked = !!S.settings.timerOn;
   $('#setShuffleOpts').checked = !!S.settings.shuffleOpts;
@@ -1519,6 +1558,7 @@ $all('.segmented').forEach(function(seg){
     S.settings[key] = val;
     persistState();
     if(key==='theme' || key==='fontSize') applyTheme();
+    if(key==='level') renderHome();
     renderSettings();
   });
 });

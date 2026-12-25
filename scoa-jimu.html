@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#173630" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1815" media="(prefers-color-scheme: dark)">
-<title>事務能力トレーナー｜柏原市役所 採用試験対策</title>
+<title>事務能力トレーナー｜東大阪市 採用試験対策</title>
 <style>
   :root{
     --ink:#16211F; --ink-soft:#4A5854;
@@ -108,6 +108,9 @@
   .memo-note{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
   table.t.mono td{font-family:var(--mono);font-size:15px;letter-spacing:.03em;text-align:left}
   table.t td.sm{font-size:12px;line-height:1.45}
+  table.t td.nw{white-space:nowrap}
+  .memo + .memo{margin-top:14px;padding-top:12px;border-top:2px dashed var(--contour)}
+  .item.long{font-size:18px;letter-spacing:0}
   .rule{font-size:13px;font-weight:700;line-height:1.6;margin-top:8px;padding:6px 8px;border-left:3px solid var(--marker);background:var(--marker-soft)}
   /* 幅の狭い画面：表の余白を詰めて「4月」「A支店」が折り返さないようにする */
   @media (max-width:360px){
@@ -164,7 +167,7 @@
   <header class="cover">
     <div class="cover-inner">
       <a class="hub-btn" href="./index.html">‹ 対策ハブ（トップ）へ戻る</a>
-      <h1><span class="thin">柏原市役所 採用試験｜第2次対策</span>事務能力トレーナー</h1>
+      <h1><span class="thin">東大阪市 採用試験｜SCOA 事務能力検査</span>事務能力トレーナー</h1>
       <div class="cover-meta">照合／分類／言語／計算／読図／記憶　版 <span id="appVersion">v14.20261117</span></div>
     </div>
   </header>
@@ -172,7 +175,7 @@
 
     <div class="card key">
       <h2>この検査は「速く、正確に」</h2>
-      <p>今回の第2次は<b>事務処理能力検査</b>です。問題は難しくありませんが時間が短く、全部は解ききれないという受験者の報告もあります。<b>当てずっぽうで押さず、確実に合う答えを速く選ぶ</b>練習をしてください。結果には「誤答率」が出ます。まず誤答を減らし、次に回答数を伸ばします。</p>
+      <p>東大阪市では、基礎能力検査とあわせて<b>事務能力検査</b>も受けます（1/10〜1/24・テストセンター）。どちらも偏差値で評価され、基準に届かないとその時点で不合格です。前回の本番が練習より難しかったとのことなので、はじめから<b>「本番対策」</b>の難しさにしてあります。<b>当てずっぽうで押さず、確実に合う答えを速く選ぶ</b>練習をしてください。まず誤答率を下げ、次に回答数を伸ばします。</p>
     </div>
 
     <div class="label">1分野あたりの時間（本番は各4分とされる）</div>
@@ -186,6 +189,7 @@
     <div class="seg" id="lvlSeg">
       <button data-lvl="std">標準</button>
       <button data-lvl="hard">難しい</button>
+      <button data-lvl="max">本番対策</button>
     </div>
     <p class="seg-note" id="lvlNote"></p>
 
@@ -202,9 +206,9 @@
 
     <details class="card">
       <summary>この検査について分かっていること・いないこと</summary>
-      <p><b>公式に分かっていること</b>　柏原市の募集要項は第2次を「事務処理能力検査（SCOA総合適性検査）、約60分、テストセンター方式」としています。SCOAを作っているNOMA総研は、事務能力検査を「照合・分類・言語・計算・読図・記憶の6領域で、速さと確実性を測る検査（約50分）」と説明しています。</p>
+      <p><b>公式に分かっていること</b>　東大阪市の募集要項（令和8年11月27日付）は、事務能力検査の内容を「照合、分類、言語理解力、計算、読図、記憶力、要点把握力等」とし、テストセンター方式、偏差値で評価するとしています。SCOAを作っているNOMA総研は、事務能力検査を「照合・分類・言語・計算・読図・記憶の6領域で、速さと確実性を測る検査（約50分）」と説明しています。</p>
       <p><b>公式には出ていないこと</b>　問題の細かい形式、問題数、分野ごとの時間は公表されていません。「各分野4分」「誤答は評価を下げる」「記憶は先に資料を覚え、後で答える」は、対策サイトや受験者の報告によるものです。</p>
-      <p>このトレーナーの問題は、上の情報をもとに<b>形式を想定して自動で作った練習問題</b>で、本番の問題そのものではありません。本番では、各分野の最初に出る説明と例題をよく読んでください。</p>
+      <p>このトレーナーの問題は、上の情報をもとに<b>形式を想定して自動で作った練習問題</b>で、本番の問題そのものではありません。「本番対策」は、本番のほうが難しかったという声に合わせて、あえて本番以上を狙った難しさです。正答が減っても気にせず、「難しい」「標準」と行き来して使ってください。本番では、各分野の最初に出る説明と例題をよく読んでください。</p>
       <p>市販の対策本では、講談社『これが本当のSCOAだ！』の2028年度版が事務能力検査（SCOA-C）を扱っていると紹介されています。買う前に、書店で目次に「照合・分類」などがあるか確かめてください。</p>
     </details>
 
@@ -212,11 +216,12 @@
       <summary>分野ごとのコツ</summary>
       <ul>
         <li><b>照合</b>：全体を眺めず、3〜4文字ずつ区切って左から順に見比べる。数字と、形の似た字（シ・ツ、末・未）に注意</li>
-        <li><b>分類</b>：先に手引きの並びをつかむ。範囲の境目（〜以上・〜以下）を取り違えない。「ただし」の例外があれば、表より先に例外に当てはまるかを見る</li>
+        <li><b>分類</b>：先に手引きの並びをつかむ。範囲の境目（〜以上・〜以下）を取り違えない。「ただし」の例外があれば、表より先に例外に当てはまるかを見る。例外が①②と2つあるときは、必ず①から順に確かめる</li>
         <li><b>言語</b>：対義語・類義語の組を知っているかどうか。「2語の関係」は、原料と製品・職業と職場などの関係を言葉にしてから選ぶ（前後の順番も同じか確かめる）。迷ったら長考せず次へ</li>
-        <li><b>計算</b>：標準では選択肢の一の位だけで絞れることが多い。「難しい」では一の位がそろえてあるので、上の位まで計算する。□の問題は逆算する</li>
+        <li><b>要点把握</b>（「言語」の本番対策で出題）：「誰に」「何を」「いつまでに」求めている文書かを先につかむ。背景や理由の部分は要点ではない</li>
+        <li><b>計算</b>：標準では選択肢の一の位だけで絞れることが多い。「難しい」以上では一の位がそろえてあるので、上の位まで計算する。先におおよその大きさを見積もると、選択肢を2つまで減らせる。□の問題は逆算する</li>
         <li><b>読図</b>：問いを先に読み、必要な系列と月だけを見る。凡例の印（●■▲）を取り違えない</li>
-        <li><b>記憶</b>：数字（時刻・日付・数量）と固有名詞を声に出さず唱える。変更があった項目は「変更後」を覚える</li>
+        <li><b>記憶</b>：資料が2つ出たら、片方ずつ「いつ・どこ・誰・いくつ」の順に拾う。数字（時刻・日付・数量）と固有名詞を声に出さず唱える。変更があった項目は「変更後」を覚える</li>
       </ul>
     </details>
 
@@ -285,22 +290,24 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&
 function $(id){ return document.getElementById(id); }
 
 function loadState(){
-  var d = { v:1, hist:{}, dur:240, lvl:'std' };
+  var d = { v:1, hist:{}, dur:240, lvl:'max', lv3:1 };
   try{
     var raw = localStorage.getItem(LS_KEY);
     var s = raw ? JSON.parse(raw) : null;
     if(s && typeof s === 'object'){
       if(s.hist && typeof s.hist === 'object') d.hist = s.hist;
       if([60,120,240].indexOf(s.dur) !== -1) d.dur = s.dur;
-      if(s.lvl === 'hard') d.lvl = 'hard';
+      // lv3 の印がない記録（v14以前）は、一度だけ「本番対策」に切り替える。その後に選んだ難易度はそのまま使う
+      if(s.lv3 && ['std','hard','max'].indexOf(s.lvl) !== -1) d.lvl = s.lvl;
     }
   }catch(e){}
   return d;
 }
 function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
 var state = loadState();
-function hard(){ return state.lvl === 'hard'; }
-var LVL_NAME = { std:'標準', hard:'難しい' };
+function hard(){ return state.lvl !== 'std'; }   // 「難しい」以上
+function isMax(){ return state.lvl === 'max'; }  // 「本番対策」
+var LVL_NAME = { std:'標準', hard:'難しい', max:'本番対策' };
 
 /* ===================== 照合 ===================== */
 var KANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン'.split('');
@@ -384,7 +391,7 @@ var ROW_GEN = [
 // 選択肢ボタン（等幅15.5px）に並べたときのおおよその幅（px）。幅320pxの画面で1行に収まるのは265pxまで
 function textW(s){ var w = 0; for(var i = 0; i < s.length; i++) w += s.charCodeAt(i) < 0x100 ? 9.3 : 15.5; return w; }
 function shogoRows(H){
-  var g = pick(ROW_GEN), n = H ? 5 : 4, k = ri(0, n), rows = [], seen = {};
+  var M = isMax(), g = M ? function(){ return pick(ROW_GEN)(); } : pick(ROW_GEN), n = M ? 7 : H ? 5 : 4, k = ri(0, n), rows = [], seen = {};
   while(rows.length < n){ var s = g(); if(!seen[s]){ seen[s] = 1; rows.push(s); } }
   var diff = {}; sample(rows.map(function(x, i){ return i; }), k).forEach(function(i){ diff[i] = 1; });
   var h = '<table class="t mono"><tr><th>原本</th><th>写し</th></tr>' + rows.map(function(s, i){
@@ -393,16 +400,31 @@ function shogoRows(H){
   var opts = ['0（なし）']; for(var i = 1; i <= n; i++) opts.push(String(i));
   return { prompt: '左右で違っている行は、いくつありますか。', stim: h, opts: opts, ans: k, cols: 3 };
 }
+// 台帳の項目ごとに見比べ、違っている項目を1つ選ぶ（違いがないこともある）
+function shogoCard(){
+  var f = [
+    ['番号', GEN_HARD[2]()], ['氏名', pick(SEI) + pick(MEI)], ['住所', pick(TOWN) + ri(1, 9) + '丁目' + ri(1, 29) + '番' + ri(1, 19) + '号 ' + pick(BLDG) + ri(1, 9) + '0' + ri(1, 9)],
+    ['電話', '0' + digits(2) + '-' + digits(4) + '-' + digits(4)], ['金額', '¥' + ri(1, 9) + ',' + digits(3) + ',' + digits(3)]
+  ];
+  var k = ri(0, 5);   // 5 は「違いなし」
+  var h = '<table class="t mono"><tr><th></th><th>原本</th><th>写し</th></tr>' + f.map(function(x, i){
+    return '<tr><td class="l sm nw">' + x[0] + '</td><td class="sm">' + esc(x[1]) + '</td><td class="sm">' + esc(i === k ? oneDiff(x[1], true) : x[1]) + '</td></tr>';
+  }).join('') + '</table>';
+  return { prompt: '原本と写しで、違っている項目はどれですか。', stim: h, opts: f.map(function(x){ return x[0]; }).concat(['違いなし']), ans: k, cols: 3 };
+}
 function genShogo(){
-  var H = hard(), r = Math.random();
+  var H = hard(), M = isMax(), r = Math.random();
+  if(M && Math.random() < 0.28) return shogoCard();
   if(r < (H ? 0.34 : 0.25)) return shogoRows(H);
   var src, isCount = r < (H ? 0.67 : 0.62);
   // 違いを最大4か所作れるだけの、置き換えられる字がある文字列にする。
   // 選択肢に並べる形式では、小さい画面で5つの選択肢が収まるよう長すぎる文字列（建物名つき住所など）を避ける
-  do{ src = H && Math.random() < 0.7 ? pick(GEN_HARD)() : pick(GEN)(); }while(src.split('').filter(mutable).length < 4 || (!isCount && textW(src) > 265));
+  do{ src = H && Math.random() < (M ? 1 : 0.7) ? pick(GEN_HARD)() : pick(GEN)(); }while(src.split('').filter(mutable).length < 4 || (!isCount && textW(src) > 265));
   if(isCount){
-    var k = ri(0, H ? 4 : 3), copts = ['0（同じ）', '1', '2', '3'];
+    if(M) src += ' ' + pick(ROW_GEN)();
+    var k = ri(0, M ? 5 : H ? 4 : 3), copts = ['0（同じ）', '1', '2', '3'];
     if(H) copts.push('4');
+    if(M) copts.push('5');
     return {
       prompt: '原本と写しで、違っている文字はいくつありますか。',
       stim: '<div class="pair"><span class="tag">原本</span>' + esc(src) + '<span class="tag">写し</span>' + esc(mutate(src, k, H ? 0.95 : 0.7)) + '</div>',
@@ -438,7 +460,7 @@ var MLEN = [30, 31, 30, 31, 31, 30];   // 4月〜9月の日数
 // 4月1日からの通し日数 d（0〜182）を「5/3」の形にする
 function md(d){ var m = 0; while(d >= MLEN[m]){ d -= MLEN[m]; m++; } return (m + 4) + '/' + (d + 1); }
 function mdParts(d){ var m = 0; while(d >= MLEN[m]){ d -= MLEN[m]; m++; } return [m + 4, d + 1]; }
-var bunrui = { left: 0, kind: 0, html: '', data: null, ex: null };
+var bunrui = { left: 0, kind: 0, html: '', data: null, ex: null, ex2: null };
 // 範囲の手引き：lo〜hi を nIv 個の区間に切り、5分類に割り当てる（10区間なら2つずつ）
 function rangeBook(lo, hi, nIv, cutFn, fmt, head){
   var cuts = {}; while(Object.keys(cuts).length < nIv - 1){ cuts[cutFn()] = 1; }
@@ -455,22 +477,26 @@ function rangeBook(lo, hi, nIv, cutFn, fmt, head){
 }
 function newHandbook(){
   var H = hard();
-  bunrui.left = H ? 5 : 6;
+  bunrui.left = isMax() ? 4 : H ? 5 : 6;
   // 0:番号の範囲 1:英字×数字 2:品名 3:受付日の範囲 4:地区×工種。「難しい」は品名を出さず、例外の決まりを付ける
   bunrui.kind = H ? pick([0, 1, 3, 4]) : ri(0, 4);
-  bunrui.ex = null;
+  bunrui.ex = null; bunrui.ex2 = null;
   var h = '';
   if(bunrui.kind === 0){
     h = rangeBook(1000, 9999, 10, function(){ return ri(11, 98) * 100; }, String, '番号の範囲');
     if(H){
       var dg = ri(1, 8);
       bunrui.ex = { text: '一の位が ' + dg + ' の番号', test: function(n){ return n % 10 === dg; }, gen: function(){ return ri(100, 999) * 10 + dg; } };
+      var hd = ri(1, 8);
+      bunrui.ex2 = { text: '百の位が ' + hd + ' の番号', test: function(n){ return Math.floor(n / 100) % 10 === hd; }, gen: function(){ return ri(1, 9) * 1000 + hd * 100 + ri(0, 99); } };
     }
   } else if(bunrui.kind === 3){
     h = rangeBook(0, 182, H ? 10 : 5, function(){ return ri(1, 182); }, md, '受付日の範囲');
     if(H){
       var dd = ri(10, 20);
       bunrui.ex = { text: '毎月 ' + dd + ' 日の受付', test: function(d){ return mdParts(d)[1] === dd; }, gen: function(){ var m = ri(0, 5), s = 0; for(var i = 0; i < m; i++) s += MLEN[i]; return s + dd - 1; } };
+      var em = ri(0, 5), ms = 0; for(var q0 = 0; q0 < em; q0++) ms += MLEN[q0];
+      bunrui.ex2 = { text: (em + 4) + '月の後半（16日以降）の受付', test: function(d){ var p = mdParts(d); return p[0] === em + 4 && p[1] >= 16; }, gen: function(){ return ms + ri(15, MLEN[em] - 1); } };
     }
   } else if(bunrui.kind === 4){
     // 地区（町名のグループ）×工種の表
@@ -485,6 +511,8 @@ function newHandbook(){
     if(H){
       var tw = pick(towns);
       bunrui.ex = { text: '「' + tw + '」のもの', test: function(it){ return it.town === tw; }, gen: function(){ return { town: tw, k: ri(0, 2) }; } };
+      var gx = pick(groups), kx = ri(0, 2);
+      bunrui.ex2 = { text: '「' + gx.join('・') + '」の' + KOSHU[kx], test: function(it){ return gx.indexOf(it.town) >= 0 && it.k === kx; }, gen: function(){ return { town: pick(gx), k: kx }; } };
     }
   } else if(bunrui.kind === 1){
     // 英字×数字の表
@@ -501,6 +529,8 @@ function newHandbook(){
     if(H){
       var pair = [pick('ABCDEFGHIJKLM'.split('')), pick('NOPQRSTUVWXYZ'.split(''))];
       bunrui.ex = { text: '英字が ' + pair[0] + ' または ' + pair[1] + ' のもの', test: function(it){ return pair.indexOf(it.l) >= 0; }, gen: function(){ return { l: pick(pair), n: ri(100, 999) }; } };
+      var ld = ri(0, 9);
+      bunrui.ex2 = { text: '数字の一の位が ' + ld + ' のもの', test: function(it){ return it.n % 10 === ld; }, gen: function(){ return { l: String.fromCharCode(ri(65, 90)), n: ri(10, 99) * 10 + ld }; } };
     }
   } else {
     var cats = sample(Object.keys(WORDS), 5);
@@ -510,15 +540,21 @@ function newHandbook(){
   // 例外の分類番号。表のどの分類とも同じになりうるが、例外が優先なので答えは1つに決まる
   if(bunrui.ex){
     bunrui.ex.cls = ri(1, 5);
-    h += '<p class="rule">ただし、' + bunrui.ex.text + 'は、表にかかわらず ' + bunrui.ex.cls + ' とする。</p>';
+    if(isMax()){
+      // 例外が2つ。①を優先するので、両方に当てはまっても答えは1つに決まる
+      do{ bunrui.ex2.cls = ri(1, 5); }while(bunrui.ex2.cls === bunrui.ex.cls);
+      h += '<p class="rule">① ' + bunrui.ex.text + 'は、表にかかわらず ' + bunrui.ex.cls + ' とする。<br>② ①に当たらず、' + bunrui.ex2.text + 'は、表にかかわらず ' + bunrui.ex2.cls + ' とする。</p>';
+    } else {
+      bunrui.ex2 = null;
+      h += '<p class="rule">ただし、' + bunrui.ex.text + 'は、表にかかわらず ' + bunrui.ex.cls + ' とする。</p>';
+    }
   }
   bunrui.html = h;
 }
 function rangeIndex(iv, n){ for(var i = 0; i < iv.length; i++) if(n >= iv[i][0] && n <= iv[i][1]) return i; return -1; }
-function genBunrui(){
-  if(bunrui.left <= 0) newHandbook();
-  bunrui.left--;
-  var d = bunrui.data, ex = bunrui.ex, useEx = ex && Math.random() < 0.3, item, ans, it;
+function bunruiItem(){
+  var d = bunrui.data, ex = bunrui.ex, ex2 = bunrui.ex2, useEx = ex && Math.random() < (ex2 ? 0.45 : 0.3), item, ans, it;
+  if(useEx && ex2 && Math.random() < 0.5) ex = ex2;   // 項目を作る元にする例外
   if(bunrui.kind === 0 || bunrui.kind === 3){
     var n;
     if(useEx) n = ex.gen();
@@ -550,7 +586,24 @@ function genBunrui(){
     var ci = ri(0, 4);
     item = pick(WORDS[d.cats[ci]]); ans = ci;
   }
+  ex = bunrui.ex;
   if(ex && ex.test(it)) ans = ex.cls - 1;
+  else if(ex2 && ex2.test(it)) ans = ex2.cls - 1;
+  return { item: item, ans: ans };
+}
+function genBunrui(){
+  if(bunrui.left <= 0) newHandbook();
+  bunrui.left--;
+  var b = bunruiItem(), item = b.item, ans = b.ans;
+  if(isMax() && Math.random() < 0.35){
+    // 逆向き：指定の番号になるものを5つの中から探す（当てはまるのは1つだけ）
+    var os = [b.item], g = 0;
+    while(os.length < 5 && g++ < 500){ var o = bunruiItem(); if(o.ans !== b.ans && os.indexOf(o.item) < 0) os.push(o.item); }
+    if(os.length === 5){
+      os = shuffle(os);
+      return { prompt: '手引きに従うと、' + (b.ans + 1) + '番に分類されるのはどれですか。', stim: bunrui.html, opts: os, ans: os.indexOf(b.item), cols: 2 };
+    }
+  }
   return {
     prompt: '手引きに従うと、次のものは何番に分類されますか。',
     stim: bunrui.html + '<div class="item" style="margin-top:10px">' + esc(item) + '</div>',
@@ -611,6 +664,49 @@ var SYN_HARD = [
   [['顛末','経緯','いきさつ'],'course'],[['吟味','精査'],'care'],[['奔走','尽力'],'help'],[['逡巡','躊躇'],'hesitate'],[['矜持','自負','誇り'],'pride'],
   [['瑕疵','欠陥'],'flaw'],[['畢竟','結局'],'after'],[['憤慨','立腹'],'angry'],[['恐縮','恐れ入る'],'humble']
 ];
+// 「本番対策」で加わる対義語・類義語（系統は上と共通）
+var ANT_MAX = [
+  ['一括','分割','jn'],['遵守','違反','lw'],['虚偽','真実','lw'],['愛護','虐待','em'],['概算','精算','ec'],['固辞','快諾','yn'],['恒久','暫定','cm'],['名目','実質','ab'],
+  ['希釈','濃縮','sn'],['開設','閉鎖','se'],['受理','却下','yn'],['歓喜','悲哀','em'],['浪費','節約','ec'],['遠心','求心','jn'],['直系','傍系','tm'],['粗野','優雅','at'],
+  ['鎮静','興奮','em'],['混乱','秩序','jn'],['末端','中枢','pl'],['正統','異端','lw'],['過激','穏健','at'],['優遇','冷遇','lw'],['逓増','逓減','ud'],['解放','束縛','se'],
+  ['設置','撤去','se'],['拙速','巧遅','sn'],['枯渇','潤沢','ud'],['仰角','俯角','ud']
+];
+var SYN_MAX = [
+  [['更迭','交代'],'change'],[['懐柔','籠絡'],'tame'],[['敷衍','詳述'],'detail'],[['委細','詳細'],'detail'],[['齟齬','食い違い'],'diff'],[['忖度','推察'],'guess'],[['進捗','進行'],'grow'],
+  [['傾注','専念','没頭'],'devote'],[['辛辣','痛烈'],'harsh'],[['斡旋','仲介','周旋'],'mediate'],[['是正','修正'],'improve'],[['趨勢','動向'],'trend'],[['要諦','要点','眼目'],'main'],
+  [['知己','親友'],'friend'],[['懇意','親密'],'friend'],[['市井','巷間'],'town'],[['機転','機知'],'wit'],[['堪能','熟達'],'skill'],[['造詣','学識'],'learn'],[['拘泥','固執','執着'],'cling'],
+  [['淘汰','選別'],'select'],[['疎漏','手抜かり'],'flaw'],[['来歴','由来','沿革'],'course'],[['逐次','順次'],'order'],[['漸次','徐々'],'gradual'],[['逼迫','切迫'],'press'],[['示談','和解'],'settle']
+];
+// 要点把握：文書を読んで、相手に求めていること・結論をつかむ。先頭の選択肢が正解（表示のときに並べ替える）
+var YOTEN = [
+  ['来月から庁舎の空調設備を更新します。工事は階ごとに行い、対象の階では日中の室温が上がるおそれがあります。各課は、3階の工事が始まる15日までに、熱に弱い機器を4階の倉庫へ移してください。工事の期間は約2週間です。','この文書が各課に求めていることはどれですか。',['15日までに熱に弱い機器を移すこと','工事中は4階で仕事をすること','空調設備の更新を申し込むこと','2週間分の業務を前倒しすること']],
+  ['先日ご提出いただいた申請書を確認したところ、図面の寸法と数量表の値が一致していない箇所がありました。どちらが正しいかをお知らせいただければ、こちらで受付の処理を進めます。書類一式の再提出は必要ありません。','相手にしてほしいことはどれですか。',['正しい値がどちらかを知らせること','書類一式を出し直すこと','図面を描き直して持参すること','受付の処理を取り下げること']],
+  ['公用車の事故が昨年度より4件増えました。内訳を見ると、走行中の事故は減っており、増えたのは駐車場での後退時の接触です。そこで来月から、2人以上で乗車しているときは、1人が降りて後方を誘導することにします。','この文書の要点として最も適切なものはどれですか。',['後退するときは同乗者が誘導する','走行中の速度を今より控える','公用車の利用回数を減らす','駐車場の区画を広げる']],
+  ['会議室の予約が取れないという声が増えています。調べたところ、予約のうち約3割は実際には使われていませんでした。部屋を増やす予算はありません。使わないと分かった時点で必ず取り消しをお願いします。開始後15分たっても使用がない予約は、総務課で取り消します。','この文書の要点として最も適切なものはどれですか。',['使わない予約は取り消してほしい','会議室を増やすことになった','会議は15分以内に終えてほしい','予約は総務課でまとめて行う']],
+  ['ご注文の側溝ふた120枚のうち、80枚は予定どおり10日に納品できますが、残りの40枚は型枠の不具合により17日になる見込みです。10日に80枚だけ先に納めるか、17日に全数をまとめて納めるか、8日の正午までにご指示をお願いいたします。','相手が8日の正午までにすることはどれですか。',['納品の方法を選んで伝える','40枚分の注文を取り消す','80枚分の代金を支払う','型枠の不具合を確認する']],
+  ['窓口での待ち時間を調べた結果、来庁者数が最も多いのは月曜日の午前でしたが、待ち時間が最も長いのは昼の12時台でした。昼は職員が交代で休憩を取るため、窓口の人数が半分になることが原因と考えられます。','待ち時間が最も長くなる原因として述べられているものはどれですか。',['昼は窓口の職員が減ること','月曜日の午前に人が集まること','来庁者の手続きが複雑なこと','窓口の数がもともと少ないこと']],
+  ['台風の接近に備え、15日の現場作業は中止とします。資材の固定と排水路の清掃は、14日の15時までに終えてください。作業の再開は、16日の朝8時に現場の安全を確認したうえで、監督員から連絡します。連絡があるまで現場に入らないでください。','16日に作業員がすることはどれですか。',['監督員からの連絡を待つ','朝8時に作業を始める','資材を固定し直す','排水路の清掃を終える']],
+  ['研修の申込みは各自で行う方式に変わりました。これまでは所属ごとに取りまとめていましたが、締切後の追加や重複が多かったためです。申込みには所属長の承認が必要な点は、これまでと変わりません。','今回変わったことはどれですか。',['申込みを各自で行うこと','所属長の承認がいらなくなること','締切後も追加できること','所属ごとに取りまとめること']],
+  ['道路の陥没に関する通報は、昨年度120件でした。このうち約7割が、設置から30年を超える管の周辺で起きています。すべての管を一度に取り替えることは難しいため、まず30年を超える管から順に調査を行います。','この文書の結論として最も適切なものはどれですか。',['古い管から優先して調査する','すべての管を取り替える','通報の受付方法を見直す','陥没の7割は原因が不明である']],
+  ['お問い合わせの件ですが、当該の道路は市ではなく府が管理しています。補修のご要望は府の土木事務所で受け付けていますが、危険な状態とのことですので、市からも本日中に府へ状況を伝えます。','市がすることはどれですか。',['府に状況を伝える','本日中に道路を補修する','府の代わりに要望を受け付ける','道路の管理を引き継ぐ']],
+  ['新しい申請システムは便利だという声が多い一方、入力の途中で保存ができず、最初からやり直したという意見が目立ちました。画面の見やすさについての意見は少数でした。改修の予算は1項目分しかありません。','限られた予算で最初に直すべき点はどれですか。',['途中で保存できるようにする','画面の文字を大きくする','申請できる手続きを増やす','意見を集める画面を作る']],
+  ['見積りは3社から取り寄せました。A社は最も安いものの工期が2か月、B社は中間の金額で工期が1か月、C社は最も高く工期が3週間です。今回は1か月以内に終える必要があり、条件を満たす中で最も安い会社に依頼します。','依頼する会社はどれですか。',['B社','A社','C社','条件を満たす会社はない']],
+  ['防災訓練への参加者は前年より2割増えましたが、アンケートでは「何をすればよいか分からず立っていた」という回答が半数を占めました。次回は参加者の数を増やすことよりも、一人ひとりが役割を持つ内容に改めます。','次回の方針として正しいものはどれですか。',['全員に役割がある内容にする','参加者をさらに2割増やす','訓練の回数を半分に減らす','アンケートの項目を見直す']],
+  ['保管期限を過ぎた書類は、毎年3月に廃棄しています。ただし、訴訟に関係するものと、現在の事業で参照しているものは、期限を過ぎていても廃棄しないでください。迷うものは、廃棄せずに文書係へ相談してください。','期限を過ぎた書類のうち、廃棄してよいものはどれですか。',['終わった事業の一般的な書類','訴訟に関係する書類','今の事業で見ている書類','廃棄してよいか迷う書類']]
+];
+var yotenDeck = [];
+function genYoten(){
+  if(!yotenDeck.length) yotenDeck = shuffle(YOTEN);
+  var y = yotenDeck.pop(), o = shuffle(y[2]);
+  return { prompt: y[1], stim: '<div class="memo">' + esc(y[0]) + '</div>', opts: o, ans: o.indexOf(y[2][0]), cols: 1 };
+}
+// 「本番対策」で加わる2語の関係。人・道具・作るもの・測るもの、のように似た関係を混ぜる
+var REL_MAX = [
+  ['user', [['漁師','網'],['大工','かんな'],['農家','くわ'],['画家','絵筆'],['左官','こて'],['理容師','はさみ']]],
+  ['make', [['作家','小説'],['作曲家','楽曲'],['陶芸家','陶器'],['菓子職人','ケーキ'],['彫刻家','彫像'],['大工','家屋']]],
+  ['meter',[['温度計','気温'],['雨量計','雨量'],['体重計','体重'],['速度計','速度'],['時計','時刻'],['ものさし','長さ']]],
+  ['cause',[['地震','津波'],['大雨','洪水'],['過労','病気'],['凍結','転倒'],['干ばつ','不作'],['落雷','停電']]]
+];
 // 2語の関係（前の語：後の語）。同じ関係の組を選ぶ問題に使う
 var REL = [
   ['raw',  [['小麦','パン'],['大豆','豆腐'],['牛乳','チーズ'],['ぶどう','ワイン'],['羊毛','セーター'],['カカオ','チョコレート'],['米','もち'],['粘土','れんが']]],
@@ -630,12 +726,12 @@ function pickOthers(list, tagIdx, tag, n){
   return out;
 }
 // 正解に使う組：「難しい」では6割を難しい語から選ぶ
-function coreAnt(H){ return H && Math.random() < 0.6 ? pick(ANT_HARD) : pick(ANT); }
-function coreSyn(H, minLen){ var g; do{ g = H && Math.random() < 0.6 ? pick(SYN_HARD) : pick(SYN); }while(g[0].length < (minLen || 2)); return g; }
+function coreAnt(H){ return isMax() ? pick(ANT_HARD.concat(ANT_MAX, ANT_MAX)) : H && Math.random() < 0.6 ? pick(ANT_HARD) : pick(ANT); }
+function coreSyn(H, minLen){ var g; do{ g = isMax() ? pick(SYN_HARD.concat(SYN_MAX, SYN_MAX)) : H && Math.random() < 0.6 ? pick(SYN_HARD) : pick(SYN); }while(g[0].length < (minLen || 2)); return g; }
 function relStr(p){ return p[0] + '：' + p[1]; }
 function genRel(H){
   // ant は対義語の組を関係の1つとして使う（前後を入れ替えても同じ関係なので、入れ替えのひっかけには使わない）
-  var rels = REL.concat([['ant', ANT.map(function(e){ return [e[0], e[1]]; })]]);
+  var rels = REL.concat(isMax() ? REL_MAX : [], [['ant', ANT.map(function(e){ return [e[0], e[1]]; })]]);
   var ri0 = ri(0, rels.length - 1), R = rels[ri0], two = sample(R[1], 2), stem = two[0], ans = two[1];
   // 「難しい」は選択肢5つ。同じ関係の組を前後逆にしたもの（例 病院：医師）を1つ混ぜる
   var rev = H && R[0] !== 'ant';
@@ -645,8 +741,8 @@ function genRel(H){
   return { prompt: '「' + relStr(stem) + '」と同じ関係になっている組を選んでください。', stim: '', opts: opts, ans: opts.indexOf(relStr(ans)), cols: 2 };
 }
 // 別の表に載っている組（例：類義語の問題に紛れた「長所・短所」）で別解ができていないかを確かめる
-function antOf(a, b){ return ANT.concat(ANT_HARD).some(function(p){ return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
-function synOf(a, b){ return SYN.concat(SYN_HARD).some(function(g){ return g[0].indexOf(a) >= 0 && g[0].indexOf(b) >= 0; }); }
+function antOf(a, b){ return ANT.concat(ANT_HARD, ANT_MAX).some(function(p){ return (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a); }); }
+function synOf(a, b){ return SYN.concat(SYN_HARD, SYN_MAX).some(function(g){ return g[0].indexOf(a) >= 0 && g[0].indexOf(b) >= 0; }); }
 function gengoOk(q){
   var w = q.opts;
   if(q.pick2){
@@ -661,10 +757,11 @@ function gengoOk(q){
   return true;
 }
 function genGengo(){
+  if(isMax() && Math.random() < 0.2) return genYoten();
   for(;;){ var q = genGengo1(); if(gengoOk(q)) return q; }
 }
 function genGengo1(){
-  var H = hard(), A = H ? ANT.concat(ANT_HARD) : ANT, S = H ? SYN.concat(SYN_HARD) : SYN;
+  var H = hard(), M = isMax(), A = M ? ANT_HARD.concat(ANT_MAX) : H ? ANT.concat(ANT_HARD) : ANT, S = M ? SYN_HARD.concat(SYN_MAX) : H ? SYN.concat(SYN_HARD) : SYN;
   var nw = H ? 6 : 5, no = H ? 5 : 4, r = Math.random(), words, a, b, p, g, t, w;
   if(r < 0.28){
     p = coreAnt(H);
@@ -724,7 +821,40 @@ function decOpts(ans){
   return spreadOpts(ans, [1, 2, 3, 10], function(x){ return Math.round(x * 10) / 10; });
 }
 var PCT_STD = [10, 20, 25, 50, 75];
+function gcd(a, b){ return b ? gcd(b, a % b) : a; }
+function fracStr(n, d){ var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
+// 「本番対策」の計算。選択肢は一の位（小数・分数は分母）をそろえ、見た目では絞れないようにする
+function genKeisanMax(){
+  var t = ri(0, 9), a, b, c, d, ans, expr, blank = false, opts = null;
+  if(t === 0){ a = ri(123, 689); b = ri(23, 89); expr = a + ' × ' + b; ans = a * b; }
+  else if(t === 1){ a = ri(23, 79); b = ri(12, 48); c = ri(23, 79); d = ri(12, 48); expr = a + ' × ' + b + ' ＋ ' + c + ' × ' + d; ans = a * b + c * d; }
+  else if(t === 2){ a = ri(2300, 9800); b = ri(2300, 9800); c = ri(1200, 4500); expr = a + ' ＋ ' + b + ' − ' + c; ans = a + b - c; }
+  else if(t === 3){ b = ri(13, 48); ans = ri(123, 498); expr = (b * ans) + ' ÷ ' + b; }
+  else if(t === 4){ d = ri(3, 12); b = ri(120, 480); a = b + d * ri(14, 48); c = ri(13, 39); expr = '（' + a + ' − ' + b + '）× ' + c + ' ÷ ' + d; ans = (a - b) * c / d; }
+  else if(t === 5){ b = ri(12, 29); c = ri(13, 48); a = ri(34, 198); ans = b * c + a; expr = '（□ − ' + a + '）÷ ' + b + ' ＝ ' + c; blank = true; }
+  else if(t === 6){ a = ri(12, 38); ans = ri(23, 88); b = ri(12, 29); c = ri(13, 38); expr = a + ' × □ ＋ ' + b + ' × ' + c + ' ＝ ' + (a * ans + b * c); blank = true; }
+  else if(t === 7){ a = ri(12, 96) * 100; b = pick([4, 6, 8, 12, 15, 18, 24, 35, 45, 65]); expr = a + ' の ' + b + '％引き'; ans = a * (100 - b) / 100; }
+  else if(t === 8){
+    var x = ri(12, 98), y = ri(12, 98); if(x % 10 === 0) x++; if(y % 10 === 0) y++;
+    expr = (x / 10) + ' × ' + (y / 10); ans = Math.round(x * y) / 100;
+    opts = spreadOpts(ans, [1, 2, 3, 10], function(v){ return Math.round(v * 100) / 100; });
+  } else {
+    // 分数のたし算・ひき算。答えの候補は通分した分子を少しずつずらす
+    var pr = pick([[3, 4], [4, 6], [5, 6], [6, 8], [4, 10], [6, 9], [8, 12], [9, 12], [10, 15]]), D = pr[0] * pr[1] / gcd(pr[0], pr[1]);
+    do{ a = ri(1, pr[0] - 1); }while(gcd(a, pr[0]) !== 1);
+    do{ c = ri(1, pr[1] - 1); }while(gcd(c, pr[1]) !== 1);
+    var na = a * D / pr[0], nc = c * D / pr[1], minus = Math.random() < 0.5 && na !== nc;
+    if(minus && na < nc){ var tp = [a, pr[0], na]; a = c; pr = [pr[1], tp[1]]; c = tp[0]; na = nc; nc = tp[2]; }
+    var N = minus ? na - nc : na + nc;
+    expr = a + '/' + pr[0] + (minus ? ' − ' : ' ＋ ') + c + '/' + pr[1];
+    var fo = spreadOpts(N, [1, 2, 3, 4, 5], asIs).map(function(n){ return fracStr(n, D); });
+    return { prompt: '計算の答えを選んでください。', stim: '<div class="item' + (expr.length > 14 ? ' long' : '') + '">' + expr + '</div>', opts: fo, ans: fo.indexOf(fracStr(N, D)), cols: 3 };
+  }
+  opts = opts || numOpts(ans, true);
+  return { prompt: blank ? '□に入る数を選んでください。' : '計算の答えを選んでください。', stim: '<div class="item' + (expr.length > 14 ? ' long' : '') + '">' + expr + '</div>', opts: opts.map(String), ans: opts.indexOf(ans), cols: 3 };
+}
 function genKeisan(){
+  if(isMax()) return genKeisanMax();
   var H = hard(), t, expr, ans, a, b, c, d, blank = false, dec = false;
   if(!H){
     t = ri(0, 9);
@@ -819,7 +949,7 @@ function newFigure(){
   var H = hard();
   dokuzu.left = 5;
   // 図の種類：折れ線・棒・表。「難しい」の表は4系列で3けたの数
-  var r = Math.random(), style = r < 0.35 ? 'line' : r < 0.6 ? 'bar' : 'table';
+  var r = Math.random(), style = r < (isMax() ? 0.2 : 0.35) ? 'line' : r < (isMax() ? 0.4 : 0.6) ? 'bar' : 'table';
   var si = ri(0, 2), ns = style === 'table' && H ? 4 : 3, names = SERIES[si].slice(0, ns), v, ok;
   do{
     v = names.map(function(){ return MONTHS.map(function(){ return style !== 'table' ? ri(2, 10) * 10 : H ? ri(105, 980) : ri(21, 98); }); });
@@ -833,10 +963,49 @@ function newFigure(){
 function uniqueMax(arr){ var mx = Math.max.apply(null, arr); return arr.filter(function(x){ return x === mx; }).length === 1 ? arr.indexOf(mx) : -1; }
 function sum(arr){ return arr.reduce(function(s, x){ return s + x; }, 0); }
 function windowOpts(ans, lo, hi){ var start = Math.max(lo, Math.min(ans - ri(0, 3), hi - 3)); var o = []; for(var i = start; i < start + 4; i++) o.push(i); return o; }
+// 割合の選択肢：正解と、はっきり離れた値を並べる（四捨五入の差で迷わないようにする）
+function pctOpts(p, gap){
+  var lo = [], hi = [];
+  for(var k = 1; k <= 3; k++){ if(p - gap * k > 0) lo.push(p - gap * k); hi.push(p + gap * k); }
+  var nl = ri(0, Math.min(3, lo.length));
+  return lo.slice(0, nl).concat([p], hi.slice(0, 3 - nl)).sort(function(x, y){ return x - y; });
+}
+// 「本番対策」だけの問い：割合・増加率・2つの条件・合計の差・順位
+function dokuzuMax(n, v, u, ns){
+  for(;;){
+    var t = ri(0, 4), i = ri(0, ns - 1), j = (i + ri(1, ns - 1)) % ns, m = ri(0, 5), m2 = (m + ri(1, 5)) % 6, o, a, x, y;
+    var col = function(k){ return sum(v.map(function(row){ return row[k]; })); };
+    if(t === 0){
+      a = Math.round(v[i][m] / col(m) * 100); o = pctOpts(a, 4);
+      return { prompt: MONTHS[m] + 'の合計に占める' + n[i] + 'の割合に、最も近いものはどれですか。', opts: o.map(function(z){ return '約' + z + '％'; }), ans: o.indexOf(a), cols: 2 };
+    }
+    if(t === 1){
+      x = v[i][Math.min(m, m2)]; y = v[i][Math.max(m, m2)]; if(y === x) continue;
+      a = Math.round(Math.abs(y - x) / x * 100); if(a < 8 || a > 160) continue;
+      o = pctOpts(a, 6);
+      return { prompt: n[i] + 'の' + MONTHS[Math.max(m, m2)] + 'は、' + MONTHS[Math.min(m, m2)] + 'に比べて約何％' + (y > x ? '増え' : '減り') + 'ましたか。', opts: o.map(function(z){ return '約' + z + '％'; }), ans: o.indexOf(a), cols: 2 };
+    }
+    if(t === 2){
+      var th = Math.round((sum(v[i]) + sum(v[j])) / 12 / 10) * 10;
+      a = MONTHS.filter(function(z, k){ return v[i][k] >= th && v[j][k] < th; }).length;
+      o = windowOpts(a, 0, 6);
+      return { prompt: n[i] + 'が' + th + u + '以上で、' + n[j] + 'が' + th + u + '未満の月は、いくつありますか。', opts: o.map(function(z){ return z + 'か月'; }), ans: o.indexOf(a), cols: 2 };
+    }
+    if(t === 3){
+      x = col(m); y = col(m2); if(x === y) continue; if(x < y){ var tm = m; m = m2; m2 = tm; }
+      a = Math.abs(x - y); o = numOpts(a, true, 4);
+      return { prompt: ns + 'つの合計で、' + MONTHS[m] + 'は' + MONTHS[m2] + 'よりいくつ多いですか。', opts: o.map(function(z){ return z + u; }), ans: o.indexOf(a), cols: 2 };
+    }
+    var rk = ri(2, 4), srt = v[i].slice().sort(function(p, q){ return q - p; }), val = srt[rk - 1];
+    if(v[i].filter(function(z){ return z === val; }).length !== 1) continue;
+    return { prompt: n[i] + 'が' + rk + '番目に多い月はどれですか。', opts: MONTHS.slice(), ans: v[i].indexOf(val), cols: 3 };
+  }
+}
 function genDokuzu(){
   if(dokuzu.left <= 0) newFigure();
   dokuzu.left--;
   var n = dokuzu.names, v = dokuzu.v, u = dokuzu.unit, ns = n.length, H = hard(), q;
+  if(isMax() && Math.random() < 0.7){ q = dokuzuMax(n, v, u, ns); q.stim = dokuzu.html; return q; }
   for(;;){
     var t = ri(0, H ? 10 : 7), i = ri(0, ns - 1), j = (i + ri(1, ns - 1)) % ns, m = ri(0, 5), o, a;
     if(t === 0){
@@ -923,9 +1092,15 @@ var UTEN = ['翌日に延期','中止','翌週に延期'];
 // 1けただけ違う数字の候補（電話番号・内線の下けた用）
 function nearDigits(s, n){ var o = [], g = 0; while(o.length < n && g++ < 200){ var m = mutate(s, 1); if(m !== s && o.indexOf(m) < 0) o.push(m); } return o; }
 function hm(h, m){ return h + '時' + (m ? m + '分' : ''); }
+// 「本番対策」は、種類の違う資料を2つ続けて覚える
 function newMemo(){
+  if(!isMax()) return newMemo1(ri(0, 4));
+  var ks = sample([0, 1, 2, 3, 4], 2), a = newMemo1(ks[0]), b = newMemo1(ks[1]);
+  return { html: a.html + b.html, qs: shuffle(a.qs.slice(0, 6).concat(b.qs.slice(0, 6))) };
+}
+function newMemo1(kind){
   // 0:会議 1:来客 2:納品 3:電話の伝言 4:工事のお知らせ。「難しい」は項目や変更点が増える
-  var H = hard(), kind = ri(0, 4), html, qs = [];
+  var H = hard(), html, qs = [];
   if(kind === 0){
     var topic = pick(TOPICS), mo = ri(10, 12), day = ri(1, 28), wd = pick(DAYS), h0 = ri(9, 15), h1, room = pick(ROOMS), room2, num = ri(6, 24), br = pick(BRING), tan = pick(SEI), ext0 = digits(3);
     do{ h1 = ri(9, 16); }while(h1 === h0);
@@ -1020,12 +1195,13 @@ function newMemo(){
 var SECS = [
   { id:'shogo',  name:'照合', desc:'2つの文字列を見比べる', gen: genShogo },
   { id:'bunrui', name:'分類', desc:'手引きに従って番号をつける', gen: genBunrui },
-  { id:'gengo',  name:'言語', desc:'対義語・類義語・2語の関係', gen: genGengo },
-  { id:'keisan', name:'計算', desc:'四則計算・□の穴埋め・割合', gen: genKeisan },
+  { id:'gengo',  name:'言語', desc:'対義語・類義語・2語の関係・要点把握', gen: genGengo },
+  { id:'keisan', name:'計算', desc:'四則計算・□の穴埋め・割合・分数', gen: genKeisan },
   { id:'dokuzu', name:'読図', desc:'グラフと表を読み取る', gen: genDokuzu },
   { id:'kioku',  name:'記憶', desc:'資料を覚えてから答える', gen: null }
 ];
 var MEMO_SEC = 45;      // 分野別練習で資料を覚える時間（秒）
+var MEMO_SEC_MAX = 60;  // 同（「本番対策」は資料が2つ）
 var MEMO_SEC_ALL = 90;  // 通し練習の最初に資料を覚える時間（秒）
 var MEMO_MIN_LEFT = 20; // 分野別練習で、残りがこれより短ければ新しい資料は出さずに終える（秒）
 function secById(id){ return SECS.filter(function(s){ return s.id === id; })[0]; }
@@ -1072,10 +1248,10 @@ function memoCycle(){
   var left = (cur.endAt - Date.now()) / 1000;
   if(left < MEMO_MIN_LEFT) return endSection();
   var memo = newMemo(), sc = cur;
-  startMemoPhase(memo, MEMO_SEC, '記憶（覚える）', function(){
+  startMemoPhase(memo, isMax() ? MEMO_SEC_MAX : MEMO_SEC, '記憶（覚える）', function(){
     if(!cur || !cur.memoOnly) return;
     cur = sc; cur.endAt = Date.now() + left * 1000;
-    cur.memoQs = memo.qs.slice(0, hard() ? 6 : 5); cur.locked = false;
+    cur.memoQs = memo.qs.slice(0, isMax() ? 8 : hard() ? 6 : 5); cur.locked = false;
     $('hudName').textContent = sc.sec.name;
     startTick(); nextQuestion();
   }, '覚える時間は、回答の制限時間に含みません。');
@@ -1223,9 +1399,11 @@ function renderHome(){
   Array.prototype.forEach.call($('lvlSeg').querySelectorAll('button'), function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-lvl') === state.lvl));
   });
-  $('lvlNote').textContent = hard()
+  $('lvlNote').textContent = isMax()
+    ? '本番以上を狙った難しさです。見比べる行を増やし、例外が2つある手引き、3けた×2けた・小数・分数、割合の読み取り、資料2つの記憶、要点把握が出ます。'
+    : hard()
     ? '似た字の入れ替えや長い文字列、例外のある手引き、桁の大きい計算、項目の多い資料が出ます。本番で焦らないよう、あえて難しくしています。'
-    : '本番の形式を想定した基本の問題です。誤答をなくせるようになったら「難しい」へ。';
+    : '本番の形式を想定した基本の問題です。前日の調整や、手が止まったときの確認に。';
   $('secList').innerHTML = SECS.map(function(s, i){
     return '<button class="sec-btn" data-sec="' + s.id + '"><span class="sec-no">' + (i + 1) + '</span><span class="sec-main"><span class="sec-name">' + s.name + '</span><br><span class="sec-desc">' + s.desc + '</span></span><span class="sec-rec">' + recText(s.id) + '</span></button>';
   }).join('');
@@ -1239,7 +1417,7 @@ $('durSeg').addEventListener('click', function(ev){
 $('lvlSeg').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('button[data-lvl]') : null;
   if(!b) return;
-  state.lvl = b.getAttribute('data-lvl') === 'hard' ? 'hard' : 'std'; saveState(); renderHome();
+  state.lvl = b.getAttribute('data-lvl'); saveState(); renderHome();
 });
 $('secList').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('button[data-sec]') : null;
@@ -1249,7 +1427,7 @@ $('btnAll').addEventListener('click', function(){ startRun(['shogo','bunrui','ge
 renderHome();
 
 // 検証用（_build の表示テストから問題生成を呼ぶ）
-window.__jimu = { SECS: SECS, newMemo: newMemo, ANT: ANT, SYN: SYN, ANT_HARD: ANT_HARD, SYN_HARD: SYN_HARD, REL: REL, state: state };
+window.__jimu = { SECS: SECS, newMemo: newMemo, ANT: ANT, SYN: SYN, ANT_HARD: ANT_HARD, SYN_HARD: SYN_HARD, ANT_MAX: ANT_MAX, SYN_MAX: SYN_MAX, YOTEN: YOTEN, REL: REL, state: state };
 })();
 </script>
 

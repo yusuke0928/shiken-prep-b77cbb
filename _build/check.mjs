@@ -13,7 +13,10 @@ const RANGE = {
   'joshiki.js': ['jos', 1, 70,  70, '常識'],
   'eigoA.js':   ['eig', 1, 50,  50, '英語'],
   'eigoB.js':   ['eig', 51, 95, 45, '英語'],
+  'nanmon.js':  ['nan', 1, 120, 120, null],   // 難問。尺度をまたぐので配分は MIX で確かめる
 };
+
+const MIX = { '言語': 20, '数理': 25, '論理': 25, '英語': 30, '常識': 20 };
 
 function load(file) {
   const src = readFileSync(join(DIR, file), 'utf8');
@@ -51,8 +54,13 @@ for (const file of targets) {
       return n < lo || n > hi;
     });
     if (bad.length) p.push(`ID範囲外 ${bad.length}件 (${bad.slice(0, 3).join(',')})`);
-    const wc = b.filter(x => x.cat !== cat).length;
-    if (wc) p.push(`cat不正 ${wc}件`);
+    if (cat) {
+      const wc = b.filter(x => x.cat !== cat).length;
+      if (wc) p.push(`cat不正 ${wc}件`);
+    } else {
+      for (const [c, n] of Object.entries(MIX)) { const m = b.filter(x => x.cat === c).length; if (m !== n) p.push(`${c} ${m}問（期待 ${n}）`); }
+      if (b.some(x => x.lv !== 4)) p.push('lv4 以外が混入');
+    }
   }
 
   const badOpts = b.filter(x => !Array.isArray(x.o) || x.o.length !== 4
@@ -79,7 +87,7 @@ for (const file of targets) {
   const noSub = b.filter(x => !x.sub || !x.sub.trim());
   if (noSub.length) p.push(`sub欠落 ${noSub.length}件`);
 
-  const badLv = b.filter(x => ![1, 2, 3].includes(x.lv));
+  const badLv = b.filter(x => ![1, 2, 3, 4].includes(x.lv));
   if (badLv.length) p.push(`lv不正 ${badLv.length}件`);
 
   const noQ = b.filter(x => !x.q || !x.q.trim());
@@ -105,12 +113,19 @@ for (const file of targets) {
 
   const subs = {};
   b.forEach(x => { subs[x.sub] = (subs[x.sub] || 0) + 1; });
-  const lv = [1, 2, 3].map(i => b.filter(x => x.lv === i).length);
+  const lv = [1, 2, 3, 4].map(i => b.filter(x => x.lv === i).length);
 
   console.log(`\n### ${file}  n=${b.length}  aDist=${JSON.stringify(dist)}  lv=${JSON.stringify(lv)}`);
   console.log(`  sub: ${Object.entries(subs).map(([k, v]) => `${k}${v}`).join(' / ')}`);
   if (p.length) { console.log(`  ⚠ ${p.join('\n  ⚠ ')}`); totalProblems += p.length; }
   else console.log('  ✅ 問題なし');
+}
+
+// 難問の小分野名が、ほかのバンクの表記と一致しているか（違うと弱点の集計が分かれる）
+if (!files.length) {
+  const base = new Set(); targets.filter(f => f !== 'nanmon.js').forEach(f => load(f).forEach(x => base.add(x.cat + '::' + x.sub)));
+  const odd = [...new Set(load('nanmon.js').map(x => x.cat + '::' + x.sub))].filter(k => !base.has(k));
+  if (odd.length) { console.log('⚠ 未知の小分野名 ' + odd.join(', ')); totalProblems++; }
 }
 
 // 全ファイル横断のID重複
