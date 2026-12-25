@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="柏原市対策">
+<meta name="apple-mobile-web-app-title" content="東大阪市対策">
 <meta name="theme-color" content="#173630" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1815" media="(prefers-color-scheme: dark)">
-<title>柏原市役所 採用試験対策</title>
+<title>東大阪市 採用試験対策（上級土木）</title>
 <style>
   :root{
     --ink:#16211F;
@@ -117,18 +117,32 @@
   .count-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--river);margin-bottom:8px}
   .count-num{font-family:var(--disp);font-weight:900;font-size:28px;line-height:1;color:var(--ink)}
   .count-num .unit{font-size:.5em;font-weight:700;margin-left:3px;color:var(--ink-soft)}
-  .count-sub{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
+  .count-sub{font-size:14px;color:var(--ink-soft);margin-top:6px;line-height:1.6}
 
   /* ---- 日程一覧 ---- */
   .sched-card{background:var(--paper-hi);border:1px solid var(--contour);padding:13px 16px;margin:10px 0 0}
   .sched-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--river);margin-bottom:4px}
   .sched-list{list-style:none;margin:0;padding:0}
-  .sched-list li{display:flex;gap:12px;padding:7px 0;border-top:1px dashed var(--contour);font-size:13.5px;line-height:1.6}
+  .sched-list li{display:flex;flex-wrap:wrap;gap:0 12px;padding:9px 0;border-top:1px dashed var(--contour);font-size:16px;line-height:1.6}
   .sched-list li:first-child{border-top:none}
-  .sched-when{flex:none;width:9.5em;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);padding-top:1px}
+  .sched-when{flex:none;width:100%;font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);padding-top:1px}
   .sched-what{color:var(--ink-soft)}
   .sched-list li.is-past{opacity:.45}
   .sched-list li.is-past .sched-what::after{content:"（終了）"}
+
+  .sched-note{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--contour);font-size:16px;line-height:1.75}
+  .plan-step{border-top:1px dashed var(--contour)}
+  .plan-step:first-child{border-top:none}
+  .plan-step summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700;font-size:16px}
+  .plan-step summary:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  .plan-step.is-past{opacity:.55}
+  .plan-step label{display:flex;gap:10px;align-items:flex-start;padding:7px 0 7px 4px;font-size:16px;line-height:1.7;cursor:pointer}
+  .plan-step label span{min-width:0;overflow-wrap:anywhere}
+  .plan-step input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:var(--river)}
+  .past{margin:28px 0 0;background:var(--paper-hi);border:1px solid var(--contour);padding:4px 16px}
+  .past summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}
+  .past summary:focus-visible{outline:2px solid var(--river);outline-offset:2px}
+  .past ul{padding-left:1.2em}.past li{margin-bottom:8px}.past a{color:var(--river)}
 
   /* ---- ツールカード ---- */
   .tool-list{display:flex;flex-direction:column;gap:12px;margin:28px 0 0}
@@ -145,11 +159,11 @@
   .tool-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .tool-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#fff;background:var(--river);padding:3px 8px;flex:none}
   .tool-name{font-family:var(--disp);font-weight:900;font-size:17.5px}
-  .tool-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.75;margin:9px 0 0}
+  .tool-desc{font-size:16px;color:var(--ink-soft);line-height:1.75;margin:9px 0 0}
   .tool-arrow{display:block;margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--river)}
 
   footer.note{
-    margin-top:40px;font-size:12px;color:var(--ink-soft);line-height:1.9;
+    margin-top:40px;font-size:14px;color:var(--ink-soft);line-height:1.9;
     border-top:1px solid var(--contour);padding-top:16px;
   }
   footer.note p{margin:0 0 8px}
@@ -179,11 +193,11 @@
 <header class="cover">
   <div class="cover-inner">
     <div class="stamp">FIELD NOTE — 採用試験対策一式</div>
-    <h1><span class="thin">柏原市役所 採用試験｜土木職</span>対策ハブ</h1>
+    <h1><span class="thin">東大阪市 採用試験｜上級土木</span>対策ハブ</h1>
     <div class="cover-meta">
-      <span>事務能力検査対策／選考対策／個人面接想定問答</span>
+      <span>SCOA 2種／集団討論／個別面接</span>
       <span>どのツールも外部通信ゼロ・単一ファイル完結</span>
-      <span>版 <span id="appVersion">v14.20261117</span></span>
+      <span>版 <span id="appVersion">v15.20261225</span></span>
     </div>
   </div>
 </header>
@@ -209,75 +223,77 @@
   </section>
 
   <section class="sched-card" aria-label="今回の日程">
-    <div class="sched-title">今回の日程（令和9年4月採用 追加試験）</div>
+    <div class="sched-title">今回の日程（令和9年4月採用 上級土木）</div>
     <ol class="sched-list" id="schedList">
-      <li data-due="2026-10-16T17:00:00"><span class="sched-when">〜10/16（金）17時</span><span class="sched-what">申込（ウェブのみ）</span></li>
-      <li data-due="2026-10-19T12:00:00"><span class="sched-when">〜10/19（月）正午</span><span class="sched-what">第1次｜録画動画面接の投稿</span></li>
-      <li data-due="2026-11-09T00:00:00"><span class="sched-when">10/31（土）〜11/8（日）</span><span class="sched-what">第2次｜事務処理能力検査（SCOA・テストセンター。日時と会場は自分で予約）</span></li>
-      <li data-due="2026-11-25T23:59:00"><span class="sched-when">11/25（水）</span><span class="sched-what">最終｜個人面接（柏原市役所・25分。集合時刻は市の案内どおり）</span></li>
+      <li data-due="2027-01-06T17:30:00"><span class="sched-when">〜1/6（水）17:30</span><span class="sched-what">申込（インターネットのみ。<b>本登録まで</b>終えて完了）</span></li>
+      <li data-due="2027-01-25T00:00:00"><span class="sched-when">1/10（日）〜1/24（日）</span><span class="sched-what">SCOA 基礎能力検査・事務能力検査（テストセンター。日時と会場は自分で予約）</span></li>
+      <li data-due="2027-01-23T23:59:00"><span class="sched-when">1/23（土）</span><span class="sched-what">集団討論【90点】（時間と会場は1/8までに連絡）</span></li>
+      <li data-due="2027-01-30T00:00:00"><span class="sched-when">1/25（月）〜1/29（金）</span><span class="sched-what">SCOA 性格検査（WEB。点数にはならず面接の参考）</span></li>
+      <li data-due="2027-02-06T23:59:00"><span class="sched-when">2/6（土）</span><span class="sched-what">個別面接【200点】（時間と会場は1/25に連絡）</span></li>
+      <li data-due="2027-02-12T23:59:00"><span class="sched-when">2/12（金）予定</span><span class="sched-what">合格発表（マイページと市のサイト）</span></li>
     </ol>
+    <p class="sched-note"><b>基礎能力・事務能力・集団討論のどれか一つでも基準に届かないと不合格</b>になり、面接に進めません。苦手を残さないことが大事です。</p>
+  </section>
+
+  <section class="sched-card" id="planCard" aria-label="合格までの進め方">
+    <div class="sched-title">合格までの進め方</div>
+    <div id="planList"></div>
+  </section>
+
   </section>
 
   <nav class="tool-list" aria-label="対策ツール">
-    <a class="tool-card" href="./kashiwara-saishu-mensetsu.html">
+    <a class="tool-card" href="./scoa-trainer.html">
       <div class="tool-head">
-        <span class="tool-tag">最終対策・いまはここ</span>
-        <span class="tool-name">最終面接 直前対策</span>
+        <span class="tool-tag">SCOA 1つ目</span>
+        <span class="tool-name">SCOAトレーナー（基礎能力）</span>
       </div>
-      <p class="tool-desc">11/25の個人面接（25分）向け。提出したエントリーシートと動画からの深掘り、25分の模擬面接、当日までの予定</p>
-      <span class="tool-arrow">開く ›</span>
-    </a>
-
-    <a class="tool-card" href="./kashiwara-toujitsu-mondo.html">
-      <div class="tool-head">
-        <span class="tool-tag">最終対策・回答例つき</span>
-        <span class="tool-name">当日の想定問答集</span>
-      </div>
-      <p class="tool-desc">25分の進行順に並べた54問。すべてに、提出したエントリーシートと動画に合わせた回答例つき。◎の必ず準備する質問だけに絞れる</p>
-      <span class="tool-arrow">開く ›</span>
-    </a>
-
-    <a class="tool-card" href="./kashiwara-kojin-mensetsu-qa.html">
-      <div class="tool-head">
-        <span class="tool-tag">最終対策・辞書</span>
-        <span class="tool-name">個人面接想定問答</span>
-      </div>
-      <p class="tool-desc">土木職（経験者）向け55問＋エントリーシートの深掘り14問</p>
+      <p class="tool-desc">言語・数理・論理・英語・常識の540問。<b>難問120問を追加し、難しい問題から出る設定</b>にしました。きつい分野は「標準以上」に下げられます</p>
       <span class="tool-arrow">開く ›</span>
     </a>
 
     <a class="tool-card" href="./scoa-jimu.html">
       <div class="tool-head">
-        <span class="tool-tag">第2次対策</span>
+        <span class="tool-tag">SCOA 2つ目</span>
         <span class="tool-name">事務能力トレーナー</span>
       </div>
-      <p class="tool-desc">今回の第2次は事務処理能力検査。照合・分類・言語・計算・読図・記憶を、時間を計って練習</p>
+      <p class="tool-desc">照合・分類・言語・計算・読図・記憶を、時間を計って練習。<b>一段難しい「本番対策」</b>が最初から選ばれています</p>
       <span class="tool-arrow">開く ›</span>
     </a>
 
-    <a class="tool-card" href="./kashiwara-senko-taisaku.html">
+    <a class="tool-card" href="./higashiosaka-shudan-toron.html">
       <div class="tool-head">
-        <span class="tool-tag">申込・第1次対策</span>
-        <span class="tool-name">選考対策マニュアル</span>
+        <span class="tool-tag">集団討論・新しい科目</span>
+        <span class="tool-name">集団討論の対策</span>
       </div>
-      <p class="tool-desc">録画動画面接・エントリーシート・柏原市データシート</p>
+      <p class="tool-desc">進め方の型、場面別の言い方、東大阪市に合わせた練習用の議題15本、時間を計る練習</p>
       <span class="tool-arrow">開く ›</span>
     </a>
 
-    <a class="tool-card" href="./scoa-trainer.html">
+    <a class="tool-card" href="./higashiosaka-mensetsu.html">
       <div class="tool-head">
-        <span class="tool-tag">参考</span>
-        <span class="tool-name">SCOAトレーナー（基礎能力）</span>
+        <span class="tool-tag">個別面接・配点が最大</span>
+        <span class="tool-name">個別面接の想定問答</span>
       </div>
-      <p class="tool-desc">基礎能力検査向けの420問。今回の第2次とは種類が違うので優先度は低め。言語（対義語・類義語）と計算は役に立つ</p>
+      <p class="tool-desc">62問すべてに回答例つき。最重要は「柏原市に住んでいるのに、なぜ東大阪市か」。模擬面接と、市の数字の確認表つき</p>
       <span class="tool-arrow">開く ›</span>
     </a>
   </nav>
 
+  <details class="past">
+    <summary>過去の資料（柏原市向け）</summary>
+    <p>前に使っていた柏原市向けの資料です。書いたメモやチェックもそのまま残っています。市の情報は<b>柏原市のもの</b>なので、東大阪市の試験では話さないように注意してください。</p>
+    <ul>
+      <li><a href="./kashiwara-saishu-mensetsu.html">最終面接 直前対策</a></li>
+      <li><a href="./kashiwara-toujitsu-mondo.html">当日の想定問答集</a></li>
+      <li><a href="./kashiwara-kojin-mensetsu-qa.html">個人面接想定問答</a></li>
+      <li><a href="./kashiwara-senko-taisaku.html">選考対策マニュアル</a></li>
+    </ul>
+  </details>
+
   <footer class="note">
-    <p><b>日程について</b>　上の日程は、2026年9月28日に柏原市が公表した<b>令和9年4月採用 追加試験（土木職ほか）の募集要項</b>によるものです。個人面接の日付（11/25）と面接時間（25分）は、受験者本人から聞いた内容です。今回は集団面接・集団討論はありません。要項にも「日程等は全て予定」とあるので、市からのメールと市サイトのお知らせを見落とさないでください。</p>
-    <p><b>募集要項のPDFは募集終了後に取り下げられることがあります。</b>今のうちに手元に保存しておいてください。<br>
-    → <a href="https://www.city.kashiwara.lg.jp/docs/2026091400077/" rel="noopener">今回の募集ページ（申込・募集要項PDF）</a>　／　人事課 072-971-5196</p>
+    <p><b>日程について</b>　東大阪市の募集要項（令和8年11月27日付、上級土木）によるものです。変わることがあるので、市からのメールとマイページ、市のサイトを見落とさないでください。</p>
+    <p>→ <a href="https://www.city.higashiosaka.lg.jp/0000045533.html" rel="noopener">東大阪市 職員募集のページ</a>　／　人事課 06-4309-3116。募集要項のPDFは、今のうちに手元に保存しておいてください。</p>
     <p>すべてブラウザ内（localStorage）に学習記録を保存します。同じブラウザで開き続けてください。プライベートブラウズでは記録が消えます。</p>
     <p>各ツール内の「データを書き出す」機能で、定期的にバックアップを取ることをおすすめします。</p>
   </footer>
@@ -289,18 +305,19 @@
 "use strict";
 
 /* ===================== 残り日数 ===================== */
-// 令和9年4月採用 追加試験の募集要項（2026-09-28公表）の日程。
+// 東大阪市の募集要項（令和8年11月27日付・上級土木）の日程。
 // 日数は毎回ここから計算する（ハードコードしない）。due を過ぎた項目は飛ばし、
 // まだ来ていない直近の2項目をカードに出す。
 //  - start があるもの：受験期間（start〜last）
 //  - approx があるもの：日付未定（「12月上旬」などをそのまま表示）
 //  - event があるもの：締切ではなく当日の予定（面接）。「まで」「が締切」を付けない
 var MILESTONES = [
-  { label:'申込締切', due:'2026-10-16T17:00:00', when:'10/16（金）午後5時' },
-  { label:'録画動画の投稿締切', due:'2026-10-19T12:00:00', when:'10/19（月）正午' },
-  { label:'SCOA受験期間', start:'2026-10-31', last:'2026-11-08', due:'2026-11-09T00:00:00', when:'10/31（土）〜11/8（日）' },
-  { label:'個人面接（最終）', event:true, due:'2026-11-25T23:59:00', when:'11/25（水）柏原市役所' },
-  { label:'最終結果', approx:'12月上旬', due:'2026-12-11T00:00:00', when:'までにシステム上で通知' }
+  { label:'申込締切', due:'2027-01-06T17:30:00', when:'1/6（水）17時30分' },
+  { label:'SCOA受験期間（2種）', start:'2027-01-10', last:'2027-01-24', due:'2027-01-25T00:00:00', when:'1/10（日）〜1/24（日）' },
+  { label:'集団討論', event:true, due:'2027-01-23T23:59:00', when:'1/23（土）' },
+  { label:'SCOA性格検査（WEB）', start:'2027-01-25', last:'2027-01-29', due:'2027-01-30T00:00:00', when:'1/25（月）〜1/29（金）' },
+  { label:'個別面接', event:true, due:'2027-02-06T23:59:00', when:'2/6（土）' },
+  { label:'合格発表', approx:'2/12（金）', due:'2027-02-13T00:00:00', when:'予定。マイページと市のサイト' }
 ];
 
 function daysUntil(isoDate){
@@ -359,6 +376,60 @@ function renderCountdown(){
   }
 }
 renderCountdown();
+
+/* ===================== 合格までの進め方 ===================== */
+// from〜to は表示用の期間。今日が入る期間だけを開いておく。チェックは端末の中にだけ保存する
+var PLAN_KEY = 'higashiosaka-hub-v1';
+var PLAN = [
+  { from:'2026-12-25', to:'2027-01-06', t:'〜1/6｜申し込みと、弱点さがし', items:[
+    ['a1','パソコンかスマホの<b>Chrome最新版</b>で事前登録 → <b>本登録</b>まで終える（要項では、IEとEdgeは不具合のおそれがあるとされ、Safariは推奨に書かれていません。このページの練習は今までどおりSafariで）'],
+    ['a2','本登録から24時間たっても完了メールが来なければ、人事課（06-4309-3116）に電話する'],
+    ['a3','「city.higashiosaka.lg.jp」「cbt-s.com」「bsmrt.biz」からのメールを受け取れるようにする'],
+    ['a4','顔写真を用意する（3か月以内・GIFかJPEG・2MBまで）。志望動機などの入力欄があれば、面接の答えと同じ話にして控えを残す'],
+    ['a5','SCOAトレーナーのフル模試を1回、事務能力の6分野通しを1回。弱い分野を3つ決める'],
+    ['a6','集団討論の「型」と「発言例」の◎を、声に出して読む'] ]},
+  { from:'2027-01-07', to:'2027-01-09', t:'1/7〜1/9｜SCOAの予約', items:[
+    ['b1','予約の案内（IDの通知）が来たら、<b>その日のうちに予約</b>する。会場は早い者順のおそれがある'],
+    ['b2','受けるのは<b>1/17（日）ごろまで</b>。集団討論（1/23）の前の週を、討論の練習に使うため'],
+    ['b3','1/8（金）までに、集団討論の時間と会場の連絡を確かめる。来なければ人事課へ'] ]},
+  { from:'2027-01-10', to:'2027-01-17', t:'1/10〜1/17｜SCOA本番', items:[
+    ['c1','毎日：基礎能力の苦手3分野を10問ずつ、事務能力の苦手2分野を4分ずつ'],
+    ['c2','毎日：集団討論の「1分で意見を言う」を1題'],
+    ['c3','前日：予約した時間、会場、<b>本人確認書類</b>を確かめる（忘れると受けられません）。変更できるのは前日の14時まで'],
+    ['c4','受検：休むと予約し直せません'] ]},
+  { from:'2027-01-18', to:'2027-01-23', t:'1/18〜1/23｜集団討論', items:[
+    ['d1','毎日2〜3題、「1分で意見を言う」'],
+    ['d2','家族か友人と、一度は通しで練習する'],
+    ['d3','市役所（荒本）の周辺と、気になる地域を一度歩く。見たことをメモする'],
+    ['d4','1/23 終わったその日に、テーマ・役割・反省をメモする（面接で聞かれることがあります）'] ]},
+  { from:'2027-01-24', to:'2027-02-06', t:'1/24〜2/6｜個別面接', items:[
+    ['e1','1/25〜1/29 性格検査（WEB）を、早めに正直に受ける。1/25に面接の時間と会場の連絡も確かめる'],
+    ['e2','「なぜ東大阪市か」の章を、何も見ずに言えるようにする'],
+    ['e3','問答の〔　〕を、すべて自分の事実で埋める。市の数字を公式サイトで確かめる'],
+    ['e4','電車が止まったときの、市役所までの経路と時間を確かめる'],
+    ['e5','模擬面接を3回以上。1つの答えを60秒以内に収める'] ]}
+];
+function renderPlan(){
+  var done = {};
+  try{ done = JSON.parse(safeGet(PLAN_KEY) || '{}') || {}; }catch(e){}
+  if(typeof done !== 'object') done = {};
+  var now = new Date(), box = document.getElementById('planList');
+  var last = new Date(PLAN[PLAN.length - 1].to + 'T23:59:59');
+  document.getElementById('planCard').hidden = now > last;
+  PLAN.forEach(function(p, n){
+    var past = now > new Date(p.to + 'T23:59:59'), cur = !past && (n === 0 || now > new Date(PLAN[n - 1].to + 'T23:59:59'));
+    var d = document.createElement('details'); d.className = 'plan-step' + (past ? ' is-past' : ''); d.open = cur;
+    var s = document.createElement('summary'); s.textContent = p.t + (cur ? '（いまここ）' : past ? '（終了）' : ''); d.appendChild(s);
+    p.items.forEach(function(it){
+      var l = document.createElement('label'), c = document.createElement('input'), t = document.createElement('span');
+      c.type = 'checkbox'; c.checked = !!done[it[0]]; t.innerHTML = it[1];
+      c.addEventListener('change', function(){ if(c.checked) done[it[0]] = 1; else delete done[it[0]]; safeSet(PLAN_KEY, JSON.stringify(done)); });
+      l.appendChild(c); l.appendChild(t); d.appendChild(l);
+    });
+    box.appendChild(d);
+  });
+}
+renderPlan();
 
 /* ===================== ホーム画面に追加の案内 ===================== */
 var LS_KEY = 'kashiwara-hub-v1';

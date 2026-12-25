@@ -1,4 +1,4 @@
-// sw.js — 柏原市 採用試験対策 一式（オフライン閲覧用）
+// sw.js — 東大阪市 採用試験対策 一式（オフライン閲覧用）
 //
 // 方針：
 //  - cache-first ＋ バックグラウンド更新（stale-while-revalidate）。
@@ -7,13 +7,15 @@
 //    届いたときだけ呼ぶ（学習中に中身が急に入れ替わって混乱しないように）。
 //  - バージョンを変えたら CACHE_VERSION を上げる。古いキャッシュは activate で削除。
 
-const CACHE_VERSION = 'kashiwara-v14.20261117';
+const CACHE_VERSION = 'kashiwara-v15.20261225';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './scoa-trainer.html',
   './scoa-jimu.html',
+  './higashiosaka-shudan-toron.html',
+  './higashiosaka-mensetsu.html',
   './kashiwara-senko-taisaku.html',
   './kashiwara-kojin-mensetsu-qa.html',
   './kashiwara-saishu-mensetsu.html',

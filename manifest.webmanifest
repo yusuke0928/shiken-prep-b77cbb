@@ -1,8 +1,8 @@
 {
   "lang": "ja",
-  "name": "柏原市 採用試験対策",
-  "short_name": "柏原市対策",
-  "description": "柏原市役所 採用試験（土木職）対策一式：SCOAトレーナー・選考対策・個人面接想定問答",
+  "name": "東大阪市 採用試験対策",
+  "short_name": "東大阪市対策",
+  "description": "東大阪市 採用試験（上級土木）対策一式：SCOA 2種・集団討論・個別面接",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

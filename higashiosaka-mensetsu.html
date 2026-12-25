@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="東大阪市対策">
+<meta name="theme-color" content="#173630" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1815" media="(prefers-color-scheme: dark)">
+<title>個別面接の想定問答｜東大阪市 上級土木</title>
+<style>
+  :root{
+    --ink:#16211F;
+    --ink-soft:#4A5854;
+    --paper:#EEF0EA;
+    --paper-hi:#F7F8F4;
+    --river:#24504B;
+    --river-deep:#173630;
+    --contour:#C4CCC2;
+    --marker:#DCE94F;
+    --marker-soft:#F0F5B8;
+    --red:#9A2B1F;
+    --disp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
+    --body:"BIZ UDPGothic","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+    --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:16px;line-height:1.85;
+    font-feature-settings:"palt";
+  }
+  .grid-bg{
+    background-image:
+      linear-gradient(to right, var(--contour) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--contour) 1px, transparent 1px);
+    background-size:19px 19px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px calc(80px + env(safe-area-inset-bottom))}
+
+  header.cover{background:var(--river-deep);color:#E8EDE7;border-bottom:6px solid var(--marker);padding-top:env(safe-area-inset-top)}
+  .cover-inner{max-width:760px;margin:0 auto;padding:36px 18px 30px}
+  .stamp{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.22em;border:1px solid rgba(232,237,231,.5);padding:5px 11px;margin-bottom:20px}
+  h1{font-family:var(--disp);font-weight:900;font-size:clamp(26px,6.6vw,40px);line-height:1.3;margin:0 0 14px;letter-spacing:.01em}
+  h1 .thin{display:block;font-size:.44em;font-weight:500;letter-spacing:.14em;opacity:.75;margin-bottom:10px}
+  .cover-meta{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:rgba(232,237,231,.72);border-top:1px solid rgba(232,237,231,.25);padding-top:14px;margin-top:20px;display:flex;flex-wrap:wrap;gap:6px 22px}
+  .cover-flow{font-size:13px;color:rgba(232,237,231,.82);margin-top:16px;line-height:1.9}
+  .cover-flow b{color:#E8EDE7}
+  .hub-btn{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;margin:0 8px 16px 0;border:1px solid rgba(232,237,231,.55);color:#E8EDE7;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.02em}
+  .hub-btn:active{background:rgba(232,237,231,.15)}
+  .hub-btn:focus-visible{outline:2px solid #DCE94F;outline-offset:2px}
+  .hub-mini{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:3px 9px;border:1px solid var(--contour);color:var(--ink);font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+
+  .howto{background:var(--paper-hi);border:1px solid var(--contour);padding:18px 20px;margin:26px 0 8px;font-size:14.5px;line-height:1.9}
+  .howto + .howto{margin-top:14px}
+  .howto b{font-family:var(--disp);font-weight:700}
+  .howto.hier{border-left:3px solid var(--river)}
+  .howto a{color:var(--river);font-weight:700}
+  mark{background:var(--marker-soft);color:inherit;border-bottom:2px solid var(--marker);padding:0 1px}
+
+  .progress{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--contour);margin:0 -18px 0;padding:11px 18px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+  #count{white-space:nowrap;flex:none}
+  .bar{flex:1;height:5px;background:var(--contour);position:relative;overflow:hidden;min-width:20px}
+  .bar span{position:absolute;inset:0 auto 0 0;width:0;background:var(--river);transition:width .3s ease}
+  .ctrl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;background:none;border:1px solid var(--river);color:var(--river);padding:5px 10px;cursor:pointer;white-space:nowrap;border-radius:0}
+  .ctrl:hover{background:var(--river);color:var(--paper-hi)}
+  .ctrl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  /* ---- 絞り込み ---- */
+  .filter{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+  .filter button{
+    font-family:var(--disp);font-weight:700;font-size:13.5px;
+    min-height:44px;padding:8px 14px;border-radius:0;cursor:pointer;
+    background:var(--paper-hi);border:1px solid var(--contour);color:var(--ink);
+    -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  }
+  .filter button[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:#F7F8F4}
+  .filter button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .filter-note{font-size:13px;color:var(--ink-soft);margin:6px 0 0}
+
+  .toc{background:var(--paper-hi);border:1px solid var(--contour);padding:18px 20px;margin:18px 0 8px;scroll-margin-top:64px}
+  .toc-title{font-family:var(--disp);font-weight:700;font-size:14px;margin:0 0 10px;letter-spacing:.04em}
+  .toc ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+  .toc a{display:flex;gap:10px;align-items:baseline;padding:9px 6px;color:var(--ink);text-decoration:none;font-size:14.5px;border-bottom:1px dashed var(--contour)}
+  .toc li:last-child a{border-bottom:none}
+  .toc a:focus-visible{outline:2px solid var(--river);outline-offset:-2px}
+  .toc-no{font-family:var(--mono);font-size:11px;color:var(--river);flex:none;letter-spacing:.06em;min-width:4.6em}
+  .toc-n{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-soft);flex:none}
+
+  .chapter{margin:48px 0 8px;display:flex;align-items:baseline;gap:14px;scroll-margin-top:64px}
+  .chapter .ch-no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--river);white-space:nowrap}
+  .chapter h2{font-family:var(--disp);font-weight:900;font-size:20px;margin:0;letter-spacing:.02em}
+  .chapter::after{content:"";flex:1;height:1px;background:var(--contour)}
+  .ch-lead{font-size:14px;color:var(--ink-soft);margin:0 0 14px;line-height:1.8}
+  .back-to-toc{margin:8px 0 26px;text-align:right}
+  .back-to-toc a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--river);text-decoration:none;border-bottom:1px solid var(--river);padding-bottom:2px}
+
+  details.qa{background:var(--paper-hi);border:1px solid var(--contour);border-left:3px solid var(--river);margin-bottom:12px}
+  details.qa[open]{border-left-color:var(--marker)}
+  details.qa summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;gap:11px;align-items:flex-start}
+  details.qa summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--river);outline-offset:-2px}
+  .qno{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--river);padding-top:5px;letter-spacing:.04em;flex:none;min-width:1.7em}
+  .qtext{font-family:var(--disp);font-weight:700;font-size:16.5px;line-height:1.65;flex:1}
+  .pri{flex:none;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;border:1px solid var(--river);color:var(--river);padding:1px 6px;margin-top:5px;white-space:nowrap}
+  .pri.p1{background:var(--river);color:#F7F8F4}
+  .pri.p3{border-color:var(--contour);color:var(--ink-soft)}
+  .chev{flex:none;color:var(--ink-soft);font-family:var(--mono);font-size:13px;padding-top:4px;transition:transform .2s}
+  details.qa[open] .chev{transform:rotate(90deg)}
+  .qbody{border-top:1px dashed var(--contour);margin:0 16px;padding:0 0 20px}
+  .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--river);margin:16px 0 7px}
+  .ans{background:var(--paper);border:1px solid var(--contour);padding:14px 16px;font-size:16px;line-height:1.95;margin:0}
+  .pt{font-size:14.5px;line-height:1.8;margin:0}
+  .next{font-size:14.5px;line-height:1.8;margin:0;color:var(--ink-soft)}
+  ul.more{margin:0;padding-left:1.15em;font-size:15px;line-height:1.8}
+  ul.more li{margin-bottom:6px}
+  ul.more li::marker{color:var(--river)}
+  .fix{background:var(--marker-soft);border-left:3px solid var(--marker);padding:11px 14px;font-size:14px;line-height:1.8;margin-top:14px}
+  .memo{margin-top:14px}
+  .memo label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--river);margin-bottom:6px}
+  .memo textarea{display:block;width:100%;min-height:92px;font:inherit;font-size:16px;line-height:1.7;color:var(--ink);background:var(--paper);border:1px solid var(--contour);border-left:3px solid var(--river);padding:10px 12px;border-radius:0;resize:vertical;-webkit-appearance:none;appearance:none}
+  .memo textarea:focus{outline:2px solid var(--river);outline-offset:1px}
+  .memo-note{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  .done{margin-top:16px;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-soft);cursor:pointer;min-height:32px}
+  .done input{width:17px;height:17px;accent-color:var(--river);cursor:pointer}
+  [hidden]{display:none!important}
+
+  footer.note{margin-top:34px;font-size:12.5px;color:var(--ink-soft);line-height:1.9;border-top:1px solid var(--contour);padding-top:16px}
+  footer.note a{color:var(--river)}
+
+  .toc-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:11px 18px;background:var(--river-deep);color:#E8EDE7;border:1px solid rgba(232,237,231,.35);border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+  .toc-fab.show{opacity:.92;transform:translateY(0);pointer-events:auto}
+
+  @media (max-width:520px){
+    details.qa summary{padding:14px 13px;gap:9px}
+    .qbody{margin:0 13px}
+    .qtext{font-size:15.5px}
+    .toc-fab{right:12px;padding:11px 14px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#E7ECE7;--ink-soft:#A9B6AF;--paper:#121613;--paper-hi:#191F1B;
+      --river:#7FC2A6;--river-deep:#0B1210;--contour:#2E3A33;
+      --marker:#DCE94F;--marker-soft:#2C3619;--red:#F0968A;
+    }
+    .stamp{border-color:rgba(231,236,231,.35)}
+    .ctrl:hover{color:var(--river-deep)}
+    .pri.p1,.filter button[aria-pressed="true"]{color:#0B1210}
+  }
+
+  @media print{
+    body{background:#fff;font-size:10.5pt;line-height:1.6}
+    .grid-bg{background-image:none}
+    header.cover{background:#fff;color:#000;border-bottom:2px solid #000}
+    .stamp,.progress,.done,.chev,.toc,.toc-fab,.back-to-toc,.hub-btn,.filter,.filter-note,.memo-note{display:none}
+    .cover-meta,.cover-flow{color:#333;border-color:#999}
+    details.qa{break-inside:avoid;background:#fff;border-color:#999}
+    .ans{background:#fff}
+    mark{background:#eee;border-bottom:1px solid #000}
+  }
+  .facts{background:var(--paper-hi);border:1px solid var(--contour);margin:0 0 12px}
+  .fact{padding:14px 16px;border-bottom:1px dashed var(--contour)}
+  .fact:last-child{border-bottom:none}
+  .fact b{font-family:var(--disp)}
+  .fact p{margin:4px 0 6px;line-height:1.8}
+  .fact a{color:var(--river);font-size:14px;overflow-wrap:anywhere}
+  .fact .done{margin-top:6px}
+  .drill{background:var(--paper-hi);border:1px solid var(--contour);border-left:3px solid var(--marker);padding:18px 16px;margin:0 0 12px}
+  .drill p{margin:0 0 12px}
+  .drill .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+  .drill .hud{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:14px;color:var(--ink-soft);margin-bottom:10px}
+  .drill .hud b{font-size:22px;color:var(--ink)}
+  .drill .dq{font-family:var(--disp);font-weight:700;font-size:19px;line-height:1.6}
+  .drill .phase{font-weight:700;color:var(--river)}
+  .drill .over{color:var(--red)}
+  .btn{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border:1px solid var(--river);background:var(--river);color:#F7F8F4;cursor:pointer;border-radius:0}
+  .btn.ghost{background:none;color:var(--river)}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .drill select{font:inherit;min-height:46px;max-width:100%;padding:6px 10px;border:1px solid var(--contour);background:var(--paper);color:var(--ink);border-radius:0}
+  .drill ol{margin:0 0 12px;padding-left:1.5em}
+  .pt,.next,ul.more,.fix,.howto{font-size:16px}
+  .done{font-size:14px}
+  @media (prefers-color-scheme:dark){.btn{color:#0B1210}.btn.ghost{color:var(--river)}}
+  @media print{.drill{display:none}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-top"><a class="hub-btn" href="./index.html">‹ 対策ハブ</a><a class="hub-btn" href="./higashiosaka-shudan-toron.html">‹ 集団討論</a></div>
+    <div class="stamp">FIELD NOTE — 個別面接</div>
+    <h1><span class="thin">東大阪市 採用試験｜上級土木</span>個別面接の想定問答</h1>
+    <div class="cover-meta"><span>個別面接：2027年2月6日（土）・200点</span><span>作成：2026.12.25</span><span id="metaCount"></span></div>
+    <div class="cover-flow">東大阪市向けに、<b>聞かれる可能性の高い順</b>で作り直した問答集です。最初の章「なぜ東大阪市か」がいちばん大事です。職務経験の答えは、これまでの面接対策で作ったものを引き継いでいます。</div>
+  </div>
+</header>
+
+<div class="wrap grid-bg">
+
+  <div class="howto hier"><b>回答例の読み方</b><br>
+    ・<mark>〔　〕</mark> は、本人にしか分からない事実です。<b>必ず自分の事実に置き換えてください</b>。<br>
+    ・実際と違うこと、やっていないことがあれば、<b>その部分は削るか直してください</b>。回答例は本人に確かめて書いたものではありません。<br>
+    ・質問は想定です。丸暗記せず、<b>最初の一文（結論）だけ覚えて</b>、あとは自分の言葉で話してください。</div>
+  <div class="howto"><b>決まっていること</b>（募集要項による）<br>
+    ・上級土木の個別面接は<b>2月6日（土）</b>。時間と会場は、1月25日（月）に連絡があります。<br>
+    ・配点は<b>200点</b>で、点数の付く試験の中でいちばん大きい配点です。<br>
+    ・SCOA性格検査（1月25日〜29日・WEB）は点数にならず、面接の参考資料になります。<br>
+    ・面接の長さ、面接官の人数は<b>公表されていません</b>。1つの答えは40〜60秒で止め、続きは聞かれてから話します。</div>
+
+  <div class="progress">
+    <span id="count">0 / 0</span>
+    <div class="bar"><span id="fill"></span></div>
+    <button class="ctrl" id="toggleAll">すべて開く</button>
+    <a class="hub-mini" href="./index.html" aria-label="対策ハブ（トップページ）へ戻る">‹ ハブ</a>
+  </div>
+
+  <div class="filter" role="group" aria-label="表示する質問">
+    <button type="button" data-f="all" aria-pressed="true">すべて</button>
+    <button type="button" data-f="1" aria-pressed="false">◎ 必ず準備だけ</button>
+    <button type="button" data-f="todo" aria-pressed="false">まだ言えていないものだけ</button>
+  </div>
+  <p class="filter-note" id="filterNote"></p>
+
+  <nav class="toc" id="toc" aria-label="章目次">
+    <div class="toc-title">目次</div>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <div id="main"></div>
+
+  <section id="facts">
+    <div class="chapter" id="ch-facts"><span class="ch-no">確認</span><h2>市の数字（面接の前に自分で確かめる）</h2></div>
+    <p class="ch-lead">2026年12月に検索で調べた内容です。古くなっている可能性があるので、公式サイトで見て確かめたら、印を付けてください。印のないものは、面接で数字を言わないようにします。</p>
+    <div class="facts" id="factList"></div>
+    <p class="back-to-toc"><a href="#toc">▲ 目次へ戻る</a></p>
+  </section>
+  <div class="chapter" id="ch-mock"><span class="ch-no">練習</span><h2>模擬面接</h2></div>
+  <p class="ch-lead">12問を順番に出します。「なぜ東大阪市か」と災害時の参集は毎回出ます。必ず声に出して答えてください。1問40〜60秒が目安です。</p>
+  <div class="drill" id="mock" aria-label="模擬面接">
+    <div id="mIntro"><div class="row"><button type="button" class="btn" id="mStart">始める</button></div></div>
+    <div id="mRun" hidden>
+      <div class="hud"><span id="mNo"></span><span>この答え <b id="mTime">0:00</b></span></div>
+      <p class="dq" id="mQ" aria-live="polite"></p>
+      <div class="row"><button type="button" class="btn" id="mNext">次の質問へ</button><button type="button" class="btn ghost" id="mShow">回答例を見る</button><button type="button" class="btn ghost" id="mStop">やめる</button></div>
+      <p class="ans" id="mAns" hidden></p>
+    </div>
+    <div id="mDone" hidden><p><b id="mSum"></b></p><ol id="mList"></ol><div class="row"><button type="button" class="btn" id="mAgain">もう一度（質問を入れ替える）</button></div></div>
+  </div>
+  <p class="back-to-toc"><a href="#toc">▲ 目次へ戻る</a></p>
+
+  <footer class="note">
+    質問と回答例は、経験者の個別面接で一般に聞かれる内容から想定したもので、市が公表しているものではありません。市に関する事実は、2026年12月に検索で見つけた市の資料などによります。<b>面接で話す前に、必ず市の公式サイトで最新の内容を確かめてください。</b><br>
+    <a href="https://www.city.higashiosaka.lg.jp/0000045533.html" rel="noopener">東大阪市 職員募集のページ</a>　／　<a href="./index.html">対策ハブへ戻る</a>
+  </footer>
+
+</div>
+
+<button type="button" class="toc-fab" id="tocFab" aria-label="目次へ戻る">▲ 目次</button>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   問答データ
+   p: 1=◎必ず準備 / 2=○聞かれやすい / 3=△念のため
+   q: 質問　a: 回答例（〔 〕は本人の事実に置き換える）
+   pt: ポイント　next: 次に来そうな質問　fix: 事実と違えば直す箇所の注意
+   memo: 自分メモ欄の見出し（〔 〕がある質問に付ける）
+   ===================================================================== */
+var DATA = [
+  { id:"a", time:"1 最重要", title:"なぜ東大阪市か",
+    lead:"柏原市に住んでいる人が東大阪市を受けるので、ほぼ必ず聞かれます。この章の質問だけは、何も見ずに言えるまで練習してください。",
+    items:[
+      { k:"a1",
+        p:1,
+        q:"柏原市にお住まいですが、なぜ東大阪市を志望されたのですか。",
+        a:"住まいは柏原市ですが、働く場所として東大阪市を選びました。一番の理由は、自分の経験が最も活きる市だと考えたからです。私は給排水の引込み工事と、道路法第24条の歩道切下げ工事の施工管理をしてきました。東大阪市は、道路の管理に加えて、水道と下水道の事業も市が自ら担っています。これまで申請する側、施工する側で関わってきた仕事が、そのまま市の仕事の中にあります。また、住宅と工場が集まるまちで、古くなった管や道路を使いながら直していく仕事に、技術者として取り組みたいと考えました。〔東大阪市との関わり。担当した現場、通っていた、よく行く場所など〕もあり、身近に感じてきたまちです。",
+        pt:"①経験が活きる ②まちの課題に関わりたい ③自分との関わり、の順です。「近いから」「募集があったから」を先に言わない。住んでいる市を悪く言わない。水道を市が運営していることは、柏原市との大きな違いなので、必ず入れます。",
+        next:"お住まいの柏原市は受けなかったのですか。／水道の仕事がしたいのですか、道路の仕事がしたいのですか。",
+        fix:"この回答例は型です。本当の理由と違う部分は、必ず自分の理由に書き換えてください。申込みの画面に志望動機を入力していれば、それと同じ話にします。",
+        memo:"東大阪市との関わり（現場・通勤・買い物・家族など、実際にあるもの）／東大阪市を選んだ本当の理由" },
+      { k:"a2",
+        p:1,
+        q:"お住まいの柏原市の採用試験は、受けなかったのですか。",
+        a:"〔事実をそのまま一文で。受けた／受けていない／結果を待っている、など〕。そのうえで、東大阪市を志望する理由ははっきりしています。私の経験は給排水と道路の掘削工事が中心で、道路も上下水道も市が担う東大阪市なら、経験をいちばん広く活かせると考えています。採用していただけましたら、東大阪市で長く働きます。",
+        pt:"隠さない、言い訳しない。事実は一文で終え、すぐ東大阪市の理由に戻します。結果や点数を自分から詳しく話す必要はありません。",
+        next:"ほかに受けているところはありますか。",
+        memo:"事実を一文で書いておく" },
+      { k:"a3",
+        p:1,
+        q:"両方に合格したら、どちらに行きますか。",
+        a:"東大阪市に参ります。経験を最も活かせるのは、道路も水道も下水道も市が担う東大阪市だと考えて受験しているからです。",
+        pt:"迷わず、一文目で答えます。長く説明するほど弱く聞こえます。",
+        fix:"本心と違うことは言わないでください。迷っている場合は、面接までに自分の中で決めておきます。" },
+      { k:"a4",
+        p:2,
+        q:"採用されたら、東大阪市に引っ越しますか。",
+        a:"〔通勤は〔　〕分ほどですので、まずは今の住まいから通うつもりです。／採用していただけましたら、市内か、より近い場所への転居も考えています。〕災害のときの参集についても、経路と所要時間を確かめてあります。",
+        pt:"どちらでも構いませんが、事実を答えます。家族がいる場合は、話し合ったうえで。「参集できる」ことまで言い切ります。",
+        memo:"通勤経路と時間（電車・車・自転車）／電車が止まったときの経路／転居の考え" },
+      { k:"a5",
+        p:2,
+        q:"東大阪市に、どのような印象を持っていますか。",
+        a:"ものづくりの会社が多く、住宅と工場が近い距離にあるまちだという印象です。〔実際に歩いた場所〕を歩いたとき、〔道幅、大型車の通行、歩道、側溝など実際に見たこと〕が目に留まりました。施工管理をしてきた立場から見ると、生活の道路と仕事の車が同じ道を使っているので、工事の時間帯や歩行者の安全には、特に気を配る必要があると感じました。",
+        pt:"ラグビーやモノレールなどの有名な話だけで終えない。自分の足で見たものを一つ入れると、志望の本気度が伝わります。",
+        fix:"面接までに一度、市役所（荒本）の周辺と、気になる地域を歩いてください。見ていない場所の話はしない。",
+        memo:"歩いた日と場所／見たもの／技術者としてどう感じたか" }
+    ]},
+  { id:"b", time:"2 動機", title:"自己紹介・志望動機・自己PR",
+    lead:"最初の数分です。結論から短く話します。東大阪市の要項にはエントリーシートの提出が書かれていないので、面接官は、申込みの内容と目の前の話で判断します。",
+    items:[
+      { k:"b1",
+        p:1,
+        q:"簡単に自己紹介をお願いします。",
+        a:"〔氏名〕と申します。建設会社で施工管理をしており、新築に伴う給排水の引込み工事と、歩道の切下げ工事を担当してきました。現場の安全管理と工程の調整、官公庁へ提出する申請書類の作成が主な仕事です。これまでの経験を、道路や上下水道を管理する側で活かしたいと考え、受験しました。本日はよろしくお願いいたします。",
+        pt:"30秒以内。志望動機や自己PRを全部話してしまわない。受験番号は、聞かれたら最初に。",
+        memo:"担当してきた年数／持っている資格の正式名" },
+      { k:"b2",
+        p:1,
+        q:"志望動機を教えてください。",
+        a:"申請する側、施工する側として行政と関わってきた経験を、東大阪市の道路や上下水道を守る仕事で活かしたいと考え、志望しました。担当してきた給排水の引込み工事や歩道の切下げ工事では、地中の管を傷めないための確認と、近隣の方への説明を大切にしてきました。ただ、今の仕事は建物が完成すると現場を離れるため、その後の維持管理には関われません。東大阪市は、道路に加えて水道と下水道も市が担い、古くなった施設の更新が課題になっています。つくるところから維持管理まで、長く責任を持つ仕事がしたいと考えています。",
+        pt:"「なぜ東大阪市か」と同じ柱で話します。短くと言われたら、最初と最後の一文だけ。",
+        next:"柏原市にお住まいですが、なぜ東大阪市なのですか。" },
+      { k:"b3",
+        p:1,
+        q:"自己PRをお願いします。",
+        a:"私の強みは、仕事を最後まで責任を持って、正確にやり遂げることです。施工管理として、安全管理や工程調整、官公庁への申請書類の作成を担当していますが、小さな見落としが事故や工程の遅れにつながるので、自分で作ったチェックリストで数量や図面との整合性を必ず確かめるようにしています。その積み重ねで、大きな事故や工期の遅れを出さずに現場を進めてきました。市の土木職は、工事を発注し監督する立場として、より正確さが求められると考えています。申請する側、施工する側として行政と関わってきた経験を、今度は行政の立場で活かしたいと考えています。",
+        pt:"「正確にやり遂げる」一本に絞り、チェックリストという証拠を付けます。「一度も事故はありません」とは言わない。",
+        next:"チェックリストは、具体的にどのようなものですか。" },
+      { k:"b4",
+        p:2,
+        q:"民間の会社ではなく、なぜ公務員なのですか。",
+        a:"民間の工事は、決められた範囲を工期内に仕上げて引き渡す仕事です。それに対して市の仕事は、計画から維持管理まで、一つのまちに長く責任を持つ仕事だと理解しています。採算だけで決めず、必要な場所を公平に整備していける点にも魅力を感じています。現場で身につけた経験を、今度はまち全体を支える側で活かしたいと考えました。",
+        pt:"「安定しているから」は言わない。民間を下に見る言い方にもしない。役割の違いとして話します。" },
+      { k:"b5",
+        p:2,
+        q:"本市が求める職員像を知っていますか。ご自身は、どこに当てはまると思いますか。",
+        a:"はい。情熱を持って新しい時代に対応できること、市民とともにまちづくりを実践できること、高い倫理意識を持って市民から信頼されること、目的と目標を明確にしてリーダーシップを発揮すること、と理解しています。私が最も近いと考えるのは、市民から信頼される職員です。工事の前には近隣の方に直接お会いして説明し、書類は自分で作ったチェックリストで確かめてきました。小さな約束と確認を積み重ねることが、信頼につながると考えています。",
+        pt:"4つを全部言えなくても構いません。1つを選び、自分の行動を証拠として付けます。",
+        fix:"文言は市のサイトの「求める職員像」で、面接の前に確かめてください。" }
+    ]},
+  { id:"c", time:"3 経験", title:"職務経験の深掘り",
+    lead:"「具体的には」「そのときどうしましたか」と重ねて聞かれます。実際にあった出来事を、ここで決めておきます。柏原市の問答集でメモを書いていれば、その内容を写してください。",
+    items:[
+      { k:"c1",
+        p:2,
+        q:"これまでの職務経歴を、簡単に説明してください。",
+        a:"〔　〕年から現在の会社で、施工管理を担当しています。新築物件に伴う給排水の引込み工事と、道路法第24条の承認を受けて行う歩道切下げ工事が中心で、現場の安全管理、他の業者との工程調整、官公庁へ提出する申請書類の作成を担当しています。交通量の多い道路を掘削する現場では、埋設物の管理者との協議や試掘での確認、近隣の方への説明も自分で行っています。",
+        pt:"今の会社より前の職歴があれば、仕事の内容を一言足します。申込みのときに入力した職歴と、年月まで同じにしてください。",
+        memo:"入社した年／それ以前の職歴（あれば）／持っている資格の正式名" },
+      { k:"c2",
+        p:1,
+        q:"これまでの仕事で、特に力を入れたことを教えてください。",
+        a:"地中の管を傷つけないための確認と、近隣の方への説明です。担当してきた工事は交通量の多い道路を掘ることが多く、管を傷めると周りの暮らしに影響します。建物の引き渡し日も決まっているので、工程も遅らせられません。そこで、埋設物の管理者との協議と立ち会いに加えて、試掘をして自分の目で位置と深さを確かめました。近隣の方には直接お会いし、騒音や安全対策を図面で説明してから着工しました。その結果、大きなトラブルなく工期内に終えることができました。立場の違う方と調整しながら進める力が、身についたと考えています。",
+        pt:"「確認」と「説明」の二つに絞ります。面接の間、強みの話はすべてこの出来事につなげます。",
+        next:"試掘をして、図面と実際が違っていたことはありますか。／近隣の方から苦情を受けたことはありますか。" },
+      { k:"c3",
+        p:1,
+        q:"チェックリストは、具体的にどのようなものですか。",
+        a:"申請書類を提出する前と、施工の前に使っています。確かめる項目は、数量に間違いがないか、図面と現地が合っているか、〔実際に入れている項目〕などです。〔作ることになったきっかけ〕がきっかけで作りました。自分で確かめたあと、時間をおいてもう一度見直すようにしています。実際に、〔チェックリストで気づけたこと〕に提出前に気づけたことがあります。",
+        pt:"自己PRの中でいちばん具体的な部分なので、聞かれる可能性が高い質問です。実物を思い浮かべて、項目を2〜3個言えれば十分です。",
+        next:"それでも見落としたことはありませんか。",
+        memo:"実際の項目2〜3個／作ったきっかけ／気づけた実例" },
+      { k:"c4",
+        p:1,
+        q:"大きな事故や工期の遅れはなかったとのことですが、小さなトラブルはありましたか。",
+        a:"はい、ありました。〔実際にあった小さな出来事〕ということがありました。気づいた時点ですぐに〔報告した相手〕に報告し、〔そのときの対応〕をしました。それ以来、〔変えたこと。チェックリストに項目を足した、など〕ようにしています。大きな事故や遅れにはなりませんでしたが、小さなことでも早く伝えることが大事だと学びました。",
+        pt:"「一度もありません」と答えると、かえって信用されません。先に「ありました」と認め、気づいたあとの動きを話します。",
+        next:"そのあと、同じことは起きていませんか。",
+        memo:"小さなトラブルを一つ：何が起きた／誰に報告した／どう対応した／何を変えた" },
+      { k:"c5",
+        p:2,
+        q:"試掘をして、図面と実際が違っていたことはありますか。そのときどうしましたか。",
+        a:"はい、あります。〔図面より浅い位置に管があった、など実際の状況〕ことがありました。その場で作業を止め、管理者の方に連絡して確認していただき、〔防護の方法や掘削位置をどう変えたか〕をしたうえで進めました。図面はあくまで参考で、現地で確かめるまでは信用しきらないようにしています。",
+        pt:"現場を知っている面接官ほど聞く質問です。実体験があれば、いちばん説得力が出ます。",
+        fix:"大きく違っていた経験がなければ、「大きく違っていたことはありませんが、多少のずれは珍しくないので、必ず試掘で確かめています」と、事実の範囲で答えてください。",
+        memo:"図面と違っていた実例：どう違った／どう対応した" },
+      { k:"c6",
+        p:2,
+        q:"近隣の方に納得していただけなかったことや、苦情を受けたことはありますか。",
+        a:"はい、あります。〔騒音の時間帯、車の出入り、など実際の内容〕についてご意見をいただきました。まずお話を最後まで伺い、会社と発注者に確認したうえで、〔作業時間の変更、誘導員の配置、など実際の対応〕で対応しました。できないことについては、理由をお伝えしてご理解をお願いしました。直接お会いして話すことで、その後は声をかけていただけるようになりました。",
+        pt:"「説得しました」とは言わない。聴く → 確認する → できることとできないことを分けて伝える、の順です。",
+        fix:"最後の一文（声をかけていただけるようになった）は、実際にそうだった場合だけ使ってください。",
+        memo:"苦情の実例：内容／どう対応した／その後どうなった" },
+      { k:"c7",
+        p:2,
+        q:"工程を遅らせられない現場で、安全と工期がぶつかったことはありますか。",
+        a:"安全を優先します。私が担当した現場でも、引き渡しの日が決まっている中で、〔掘削してみると想定と違う状況が出てきた、など実際の場面〕ことがありました。その日は作業を止め、関係する方にすぐ連絡して状況を共有し、翌日以降の工程を組み直しました。早く知らせたことで、後の工程で調整していただくことができました。遅れそうなときほど、早く伝えることが大事だと考えています。",
+        pt:"最初の一言は必ず「安全を優先します」。工期のために無理をした、と聞こえる話は選ばない。",
+        next:"交通規制の時間内に終わりそうにないときは、どうしますか。",
+        memo:"安全を優先して作業を止めた実例" },
+      { k:"c8",
+        p:3,
+        q:"交通規制の時間内に作業が終わりそうにないとき、どうしますか。",
+        a:"規制の時間は許可の条件ですので、必ず守ります。終わらない見込みが出た時点で、その日の作業範囲を切り上げ、仮の復旧をして、時間内に道路を開けます。残りは翌日以降に回し、関係する方に連絡して工程を調整します。そうならないよう、1日の作業量には余裕を持たせて計画するようにしています。",
+        pt:"市は、その条件を付ける側、守らせる側です。条件を守る人だと伝わることが大事です。" },
+      { k:"c9",
+        p:2,
+        q:"職人さんや協力業者に、決めたことをどうやって守ってもらいましたか。",
+        a:"決まりだからではなく、理由を伝えるようにしています。たとえば、この下にどんな管が通っているか、近隣の方とどんな約束をしているかを、朝の打合せで具体的に共有します。経験の長い職人さんには、やり方について意見を聞き、良いと思ったものは取り入れています。自分が先に現場を確認して動くことも心掛けています。",
+        pt:"「指示した」より「一緒に確認した」。集団討論で見られる力とも重なります。",
+        fix:"回答例の中で、実際にはやっていないことは削ってください。",
+        next:"職人さんと意見が合わなかったときは、どうしましたか。" },
+      { k:"c10",
+        p:2,
+        q:"官公庁へ提出する申請書類とは、どのような書類ですか。",
+        a:"私が担当した現場では、道路の承認工事の申請、道路占用の許可申請、警察署への道路使用許可の申請、〔下水道の排水設備に関する申請、など実際に出していたもの〕を作成し、提出していました。図面と現地が合っているか、数量、復旧の方法に、特に気をつけています。〔東大阪市に提出したことがあれば、その経験を一言〕",
+        pt:"実際に作って出していた書類だけを挙げます。名前や様式は自治体で違うので、「私が担当した現場では」と前置きします。",
+        next:"道路法第24条の工事とは、どのようなものですか。",
+        memo:"実際に出していた書類／提出先／東大阪市に出したことがあるか" },
+      { k:"c11",
+        p:1,
+        q:"道路法第24条の工事とは、どのようなものですか。",
+        a:"道路の管理者以外の者が、管理者の承認を受けて行う道路の工事です。私が担当してきた歩道の切下げは、車の乗り入れ口を設ける工事で、その代表的なものです。事前に相談して現地を確認し、申請書と図面を提出して承認を受け、施工し、完了の届出と検査を受ける、という流れで進めてきました。東大阪市でも、道路管理の担当が、こうした工事の承認や道路の占用の許可を扱っていると理解しています。申請する側の経験を審査の場面で活かせると考えています。",
+        pt:"東大阪市の仕事と直接つながる経験なので、ぜひ話したい内容です。細かい手続きは自治体で違うので、「私が担当した現場では」の範囲で話します。",
+        fix:"手続きの流れは、自分が実際に行った順番に直してください。",
+        next:"申請を審査する側になったら、どこを見ますか。" },
+      { k:"c15",
+        p:2,
+        q:"申請を審査する側になったら、どこを見ますか。",
+        a:"まず、歩行者の安全です。工事中の通路が確保されているか、切下げた後の勾配や段差が、車いすやベビーカーの方の妨げにならないかを見ます。次に、図面と現地が合っているか、埋設物との離れ、復旧の方法と範囲です。申請する側にいたので、書類のどこに間違いが出やすいかも分かります。直しをお願いするときは、理由と直し方を一度で伝え、何度も足を運んでいただかないようにしたいと考えています。",
+        pt:"「安全 → 書類と現地 → 復旧」の順。基準は緩めず、伝え方を良くする、という姿勢です。" },
+      { k:"c12",
+        p:2,
+        q:"相手に分かりやすく伝えるために、どんな工夫をしていますか。",
+        a:"相手によって伝え方を変えています。職人さんには、図面に書き込んで、現地で一緒に確かめます。近隣の方には、専門用語を使わず、いつ、何時から何時まで、どんな音がするか、困ったときの連絡先はどこか、の順でお話しします。発注者や役所の方には、結論を先にお伝えし、写真や図面を添えます。伝えたあとは、質問がないかを確かめるようにしています。",
+        pt:"「心掛けています」で終わらせず、実際にやっていることを言います。この面接での話し方そのものが証拠になります。",
+        fix:"回答例の中で、実際にはやっていないことは削ってください。" },
+      { k:"c13",
+        p:2,
+        q:"仕事で、発注者や関係者から信頼されていると感じたのは、どんなときですか。",
+        a:"〔実際にあった場面。同じ発注者から続けて仕事を任された、役所の窓口で書類の直しが少ないと言われた、など〕ときに、そう感じました。確認を怠らず、連絡を早くすることを続けてきた結果だと考えています。ただ、私一人の力ではなく、職人さんや協力業者の方々と一緒に進めてきた結果です。",
+        pt:"大きな話は要りません。実際に言われた言葉、実際にあった出来事だけを話します。",
+        memo:"信頼されていると感じた場面：誰から／どんな場面で／何と言われた" },
+      { k:"c14",
+        p:2,
+        q:"これまでの仕事での失敗と、そこから学んだことを教えてください。",
+        a:"〔実際の失敗。確認が足りず手戻りが出た、段取りの見込みが甘かった、など〕ことがあります。原因は、〔自分の何が足りなかったか〕でした。すぐに〔報告した相手〕に報告し、〔対応〕をしました。それ以来、〔変えたこと〕ようにしています。この経験が、今の確認の習慣につながっています。",
+        pt:"「特にありません」は避けます。小さなトラブルの質問と同じ出来事を使って構いません。原因を人のせいにしないこと。",
+        memo:"失敗を一つ：何が起きた／自分の原因／何を変えた" }
+    ]},
+  { id:"d", time:"4 転職", title:"転職理由・条件の確認",
+    lead:"「なぜ辞めるのか」「長く働いてくれるか」を確かめる場面です。一言目で「はい」「いいえ」「事実」を答えます。",
+    items:[
+      { k:"d1",
+        p:1,
+        q:"なぜ今の会社を辞めて、市役所で働こうと思ったのですか。",
+        a:"今の仕事では、道路を掘削する工事の段取りや、関係者との調整を一通り経験させてもらいました。ただ、新築に伴う工事は、建物が引き渡されると現場を離れることになり、その後の道路や管がどう使われ、どう傷んでいくかまでは関われません。つくるところから維持管理まで長く関わる仕事がしたいと考えるようになり、道路も上下水道も市が担っている東大阪市の募集を知って、受験を決めました。",
+        pt:"合否にいちばん響く質問です。今の会社への不満から入らない。",
+        fix:"この回答例は型です。本当の理由と違う部分は、必ず自分の理由に書き換えてください。",
+        next:"今の会社では、その希望はかなえられないのですか。／なぜ今なのですか。",
+        memo:"辞める本当の理由／なぜ東大阪市で、なぜ今なのか" },
+      { k:"d2",
+        p:2,
+        q:"今の会社では、その希望はかなえられないのですか。",
+        a:"今の会社の仕事は、建物の新築に伴う工事が中心で、完成したあとの維持管理に関わる機会がありません。会社に不満があるわけではなく、仕事の性質の違いだと考えています。つくった後まで責任を持つ仕事は、道路や水道、下水道を管理する市の仕事だからこそできると考えました。",
+        pt:"会社を悪く言わず、「仕事の性質の違い」として答えます。",
+        fix:"今の会社で維持管理の仕事もしている場合は、この答えは使えません。自分の理由で作り直してください。" },
+      { k:"d3",
+        p:1,
+        q:"現在は在職中ですか。採用となった場合、いつから働けますか。",
+        a:"現在は在職中です。合格をいただきましたら、速やかに会社に伝え、担当している現場の引き継ぎをきちんと行ったうえで、4月1日から勤務できるようにいたします。",
+        pt:"事実を答えます。合格発表の予定は2月12日（金）なので、4月1日までは約1か月半です。退職の申し出がいつまでに必要か、会社の決まりを先に確かめておきます。離職中の場合は「現在は離職しており、4月1日から勤務できます」。",
+        next:"今の会社には、受験のことを伝えていますか。",
+        memo:"在職か離職か／会社に伝えているか" },
+      { k:"d4",
+        p:2,
+        q:"年収が下がる可能性がありますが、大丈夫ですか。",
+        a:"はい、承知しています。金額だけでなく、仕事の内容と、長く続けられるかどうかで判断しました。〔家族にも話し、理解を得ています。〕",
+        pt:"一言目で「はい」。金額は自分から言わない。家族の話は、事実の場合だけ添えます。" },
+      { k:"d5",
+        p:2,
+        q:"年下の上司や先輩のもとで働くことになりますが、やっていけますか。",
+        a:"はい、問題ありません。年齢や経験年数と、その場での役割は別のものだと考えています。入庁すれば新人ですので、一から教えていただく立場です。これまでの経験は、聞かれたときや、役に立つ場面でお伝えするようにします。",
+        pt:"迷わず答えます。「教えてあげる」という姿勢に聞こえないように。" },
+      { k:"d6",
+        p:2,
+        q:"ほかに受験しているところはありますか。",
+        a:"〔いいえ、東大阪市だけです。／はい、〔　〕も受験しています。〕第一志望は東大阪市です。道路も上下水道も市が担う東大阪市なら、自分の経験をいちばん広く活かせると考えているからです。",
+        pt:"併願は隠さず、事実を答えます。そのうえで第一志望と理由を言い切ります。",
+        memo:"併願の有無" },
+      { k:"d7",
+        p:2,
+        q:"また数年で辞めてしまうのでは、という心配があります。",
+        a:"そのご心配はもっともだと思います。今回の転職は、今の仕事から離れたいからではなく、計画から維持管理まで長く関わる仕事がしたいと考えて決めたものです。東大阪市は、道路、公園、河川、上下水道と、土木の仕事の幅が広く、異動を通じて経験を積みながら長く働ける職場だと理解しています。定年まで東大阪市で働くつもりです。",
+        pt:"むっとしない。まず受け止めてから、長く働く意思を言い切ります。" },
+      { k:"d8",
+        p:3,
+        q:"前の会社のやり方と、市のやり方が違ったら、どうしますか。",
+        a:"まず市のやり方を覚えます。行政の手続きには、公平さや説明責任のための理由があると理解しています。慣れないうちから「前の会社ではこうでした」とは言いません。仕事を覚えたうえで、改善できそうな点があれば、「こういう方法も考えられませんか」と上司に相談する形でお伝えします。",
+        pt:"まず従う、覚える。提案は関係ができてから、相談の形で。" }
+    ]},
+  { id:"e", time:"5 市と職", title:"東大阪市・土木職の理解",
+    lead:"数字は、下の「市の数字」で最新のものを確かめてから使います。数字を並べるより、「だから自分はこう関わりたい」までつなげるほうが伝わります。",
+    items:[
+      { k:"e1",
+        p:1,
+        q:"入庁したら、どのような仕事をしたいですか。",
+        a:"経験を最も早く活かせるのは、道路の占用や承認工事の審査、それから水道や下水道の管の更新工事だと考えています。申請する側、施工する側で、書類の作成から掘削、管の布設、復旧までを見てきました。まずはそこで戦力になり、そのうえで、道路や橋の維持管理、浸水対策にも経験を広げたいと考えています。ただ、配属はお任せします。どの部署でも、現場の確認と関係者との調整という自分の強みは活かせると思います。",
+        pt:"希望は具体的に、配属は柔軟に。土木職は、市長部局か上下水道局で勤務すると過去の要項に書かれています。",
+        next:"希望と違う部署になったら、どうしますか。" },
+      { k:"e2",
+        p:1,
+        q:"東大阪市の土木の課題は、何だと思いますか。",
+        a:"老朽化した施設を、使いながらどう更新していくかだと考えています。水道では、法定の耐用年数を超えた管がおよそ4割あると市の資料で拝見しました。下水道も、古い管が増えていると理解しています。一度に直す財源も人手もありませんので、点検で状態をつかみ、壊れたときの影響が大きい所から優先順位をつけることが大事だと考えます。私は、道路を掘って地中の管を確かめる仕事をしてきました。交通量の多い場所での工事の段取りや、近隣の方への説明で、更新を進める力になりたいと考えています。",
+        pt:"課題 → 考え方（優先順位）→ 自分の関わり、の順。「遅れている」「管理が悪い」という批判にしない。数字は「およそ」で十分です。",
+        fix:"水道の数字は令和6年度決算の資料によるものです。面接の前に、市の上下水道局のサイトで新しい数字がないか確かめてください。" },
+      { k:"e3",
+        p:2,
+        q:"水道事業は、市が単独で続けることと、広域化することのどちらがよいと思いますか。",
+        a:"市の方針と、議会で決まったことに沿って仕事をするのが職員の立場だと考えています。そのうえで、どちらの形でも、古い管を計画的に更新することと、技術を持つ職員を確保することが必要な点は同じだと思います。私は現場の経験を活かして、更新工事を着実に進めるところで役に立ちたいと考えています。",
+        pt:"市議会で企業団への統合が認められなかった経緯がある、意見の分かれる話題です。賛成・反対を言わず、共通する課題と自分の役割に移します。自分からは持ち出さない。" },
+      { k:"e4",
+        p:1,
+        q:"大雨のとき、市の土木職は何ができると思いますか。",
+        a:"日頃と、雨が降ったときに分けて考えています。日頃は、下水道や水路、側溝の点検と清掃で、施設がきちんと働く状態にしておくことです。東大阪市は寝屋川の流域にあり、低い土地では雨水がたまりやすいため、府や流域の市と一緒に、水をためる施設や下水道の増強を進めてきたと理解しています。雨が降ったときは、危険な場所の通行止めや、応急の対応、状況の記録です。施設だけで防ぎきれない雨もありますので、ハザードマップの周知と合わせて進めることが必要だと考えています。",
+        pt:"日頃 → 当日 → 施設の限界と周知、の順。「川を広げます」のように、府や国の仕事を市の仕事として話さない。",
+        next:"下水道の「合流式」とは何ですか。" },
+      { k:"e5",
+        p:3,
+        q:"下水道の合流式と分流式の違いを説明してください。",
+        a:"合流式は、汚水と雨水を一本の管で流す方式です。管が一本で済み、早く整備できる一方、大雨のときには、薄まった汚水が川へ流れ出ることがあります。分流式は、汚水と雨水を別の管で流す方式で、川を汚しにくい反面、管が二本必要で費用がかかります。東大阪市は合流式が中心だと理解しています。",
+        pt:"土木職なら聞かれても不思議のない基本です。30秒で言えれば十分。分からない専門の質問には「勉強不足です。確認いたします」と正直に。" },
+      { k:"e6",
+        p:2,
+        q:"地震への備えとして、土木職は何をすべきだと思いますか。",
+        a:"市の計画では、生駒断層帯の地震で、市内に最大で震度7の揺れが想定されていると拝見しました。水道管や橋の耐震化を、避難所や病院につながる所から優先して進めることが、まず大事だと考えます。地震の後は、道路の被害を確かめて、緊急車両の通る道を早く開けることが土木職の役割です。日頃から、どの道を先に確認するか、どの業者に頼むかを決めておくことが、当日の速さにつながると考えています。",
+        pt:"「南海トラフ」だけで終えない。東大阪市では、直下の生駒断層帯のほうが大きな揺れの想定です。",
+        next:"休日に大きな地震が起きたら、どう動きますか。" },
+      { k:"e7",
+        p:2,
+        q:"道路の陥没を防ぐために、何が必要だと思いますか。",
+        a:"地中の空洞を早く見つけることと、原因になる古い管を計画的に直すことの両方が必要だと考えます。陥没は、傷んだ下水道管などに土が吸い出されて起きることがあります。ですので、道路の担当と上下水道の担当が、点検の結果や工事の予定を共有することが大事だと思います。掘削の現場では、過去の埋め戻しの状態がその後の沈下に影響することを見てきました。埋め戻しと締固めの確認を、監督する側でも確実に行いたいと考えています。",
+        pt:"道路と下水道の両方の話として答えます。2025年1月の埼玉県八潮市の事故以来、関心の高い話題です。",
+        fix:"「見てきました」の一文は、実際に見た経験がある場合だけ使ってください。" },
+      { k:"e8",
+        p:2,
+        q:"大阪モノレールの延伸について、どう考えますか。",
+        a:"南北の移動がしやすくなり、まちが大きく変わる機会だと考えています。モノレールの本体は市の事業ではありませんが、駅前の交通広場や、駅につながる道路と歩道を整えることは、市の土木職が関わる仕事だと理解しています。工事の間は、通行の規制や騒音で、市民の方や事業者の方にご負担をかけます。工事の時期の調整や説明といった面で、施工管理の経験を活かせると考えています。",
+        pt:"門真市から東大阪市の瓜生堂までの約8.9kmを延ばす計画です。開業の目標年度は変わってきているので、面接の前に必ず確かめ、言うときは「目標」と付けます。" },
+      { k:"e9",
+        p:2,
+        q:"住宅と工場が近いまちで工事をするとき、気をつけることは何ですか。",
+        a:"工事の時間帯と、車の通り道です。工場には材料の搬入や出荷の時間があり、住宅の方には朝晩の生活があります。どちらか一方だけに合わせると、もう一方が困ります。ですので、着工の前に両方の方からお話を伺い、出入りが必要な時間を確かめたうえで、規制の時間と作業の順番を決めます。私がこれまで行ってきた近隣への説明と同じ進め方です。決めたことは紙に残してお渡しし、変わるときは早めにお知らせします。",
+        pt:"東大阪市らしい質問です。自分の近隣対応の経験を、工場にも広げて話します。" },
+      { k:"e10",
+        p:2,
+        q:"施工業者に対して、どのような監督をしたいですか。",
+        a:"協議には早く応じ、指示の理由も伝える監督をしたいと考えています。施工する側にいたとき、発注者の方からの回答が早かったり、理由を説明していただけたりすると、現場はとても動きやすくなりました。一方で、品質や安全の基準、検査は、どの業者に対しても同じ目で行います。施工側にいた経験があるからこそ、なれ合いと受け取られないよう、公平さには特に気をつけたいと考えています。",
+        pt:"「早く応じる・理由を伝える」と「基準は同じ」を必ずセットで言います。",
+        next:"業者に甘くなる心配はありませんか。／知り合いの業者が受注したら、どうしますか。" },
+      { k:"e11",
+        p:2,
+        q:"知り合いの業者や、今の会社の関係先が市の工事を受注したら、どうしますか。",
+        a:"ほかの業者と同じ対応をします。協議や検査の内容は記録に残し、一人で判断しないようにします。個人的な付き合いと仕事は分け、誤解を招くような関わり方は避けます。気になることがあれば、早めに上司に報告します。",
+        pt:"施工側から来た人に、面接官が必ず確かめたい点です。短く、言い切ります。" },
+      { k:"e12",
+        p:2,
+        q:"市の土木職は、具体的にどんな仕事をすると理解していますか。",
+        a:"工事を自分で行うのではなく、計画、設計、積算、発注、工事の監督、検査、そして完成したあとの維持管理までを担う仕事だと理解しています。そのほかに、道路の占用や承認工事の審査、市民の方からの相談への対応、災害時の対応もあると考えています。私は申請する側、施工する側を経験してきましたので、審査や監督の場面でその経験を活かせると考えています。一方で、設計や積算、予算の仕組みは、これから学ぶ必要があります。",
+        pt:"「現場で工事をする仕事」と答えない。できることと、これから学ぶことの両方を言います。" },
+      { k:"e13",
+        p:2,
+        q:"市民の方から「道路に穴が空いている」と通報が入りました。どう動きますか。",
+        a:"まず場所と状況を伺い、すぐに現地を確認します。危険な状態であれば、カラーコーンなどで先に安全を確保します。そのうえで、市道かどうかを確かめ、市道であれば応急の補修を行い、必要に応じて本復旧を計画します。国道や府道であれば、管理者に速やかに連絡します。対応の内容は記録し、通報してくださった方にも結果をお伝えします。入庁後は、上司に報告しながら進めます。",
+        pt:"場面を想定した質問は、手順で答えます。確かめる → 安全を確保する → 報告・相談する → 結果を伝えて記録する。" },
+      { k:"e14",
+        p:2,
+        q:"市民の方の要望に、すべては応えられません。どう説明しますか。",
+        a:"まず最後までお話を伺い、何に困っておられるのかを確かめます。そのうえで、できることとできないことを分け、できない場合はその理由もお伝えします。補修の順番は、危険の度合いや点検の結果で決めていることを説明し、すぐにできなくても、応急の対応や代わりの方法がないかを考えます。自分だけで返事をせず、上司と相談してから回答するようにします。",
+        pt:"「受け止める」と「全部やる」は違う、と分かっていることを伝えます。近隣への説明の経験を具体例に使えます。" },
+      { k:"e15",
+        p:2,
+        q:"すぐにできることと、これから学ぶことは何ですか。",
+        a:"すぐに活かせるのは、現場の安全と工程を見る目、施工業者や埋設物の管理者、近隣の方との調整、それから道路の占用や承認工事の書類の理解です。一方で、設計や積算、契約や予算の仕組み、条例や庁内の手続きは、これから学ぶことです。経験者ではありますが、入庁後は新人として、一から教えていただく立場だと考えています。",
+        pt:"できることを言い切ったうえで、謙虚さを添えます。" },
+      { k:"e16",
+        p:3,
+        q:"道路改良や橋りょうなど、規模の大きい公共工事の経験はありますか。",
+        a:"〔いいえ、そうした規模の大きい工事の経験はありません。／はい、〔　〕の経験があります。〕私の経験は、道路の掘削、埋設物の確認、交通規制、復旧、近隣への対応です。これらは、工事の規模が変わっても共通する部分だと考えています。足りない部分は、現場に足を運び、先輩方に教えていただいて身につけます。",
+        pt:"ないものを「ある」と言わない。経験の範囲を正直に言い、共通する部分とこれから身につける姿勢を伝えます。",
+        memo:"担当した工事の種類／おおよその件数／自分の役割" },
+      { k:"e17",
+        p:3,
+        q:"最近の東大阪市の取り組みやニュースで、関心を持ったものはありますか。",
+        a:"〔市政だよりや市のサイトで実際に見たもの〕に関心を持ちました。〔関心を持った理由〕からです。土木職としては、〔どう関われそうだと感じたか〕と感じました。",
+        pt:"面接の前日までに、市政だよりの1月号・2月号と市サイトの新着情報を見て、一つ決めておきます。よく知らないものを名前だけ挙げない。",
+        memo:"関心を持ったもの／理由／土木職としての関わり方" }
+    ]},
+  { id:"f", time:"6 人物", title:"人物・働き方",
+    lead:"長く一緒に働ける人かどうかを見る場面です。SCOAの性格検査の結果も、面接の参考にされます。検査には正直に答え、面接でもふだんの自分で話します。",
+    items:[
+      { k:"f1",
+        p:1,
+        q:"あなたの長所と短所を教えてください。",
+        a:"長所は、仕事を最後まで責任を持って、正確にやり遂げることです。自分で作ったチェックリストで確かめる習慣が、その表れだと思います。短所は、〔確認に時間をかけすぎることがある、など実際の短所〕点です。〔急ぐ場面では、確かめる項目に優先順位をつけ、期限を先に決めてから取りかかる、など実際にしている工夫〕ようにしています。",
+        pt:"長所は自己PRと同じにします。短所は、実際に当てはまるものを。性格検査の結果とも食い違わないように、無理に作らない。",
+        memo:"短所／それを補うためにしていること" },
+      { k:"f2",
+        p:2,
+        q:"ストレスを感じたとき、どう対処していますか。",
+        a:"一人で抱え込まず、早めに周りに相談するようにしています。現場では、問題が起きたときほど、早く共有したほうが解決が早いと学びました。仕事を離れたときは、〔運動、趣味など実際にしていること〕で気持ちを切り替えています。",
+        pt:"「ストレスは感じません」とは言わない。切り替え方は、実際にしていることを一つ。",
+        memo:"気持ちの切り替え方" },
+      { k:"f3",
+        p:2,
+        q:"上司と意見が対立したら、どうしますか。",
+        a:"まず上司の考えと、その理由をよく聞きます。そのうえで、自分の意見は根拠を整理してお伝えします。それでも結論が変わらなければ、組織としての判断に従います。ただ、安全や法令に関わることであれば、もう一度確認をお願いします。",
+        pt:"「従います」だけでも「譲りません」だけでもない。伝える → 判断に従う → 安全と法令は別、の順です。" },
+      { k:"f4",
+        p:2,
+        q:"チームで仕事をするうえで、大切にしていることは何ですか。",
+        a:"情報を早く、正確に共有することです。現場では、一人が知っていて他の人が知らないことが、事故や手戻りの原因になります。良くない知らせほど早く伝えること、相手に伝わったかを確かめることを大切にしています。",
+        pt:"自己PRの「確認」と同じ話につながります。集団討論のあとなので、討論での動き方と食い違わないように。" },
+      { k:"f10",
+        p:2,
+        q:"先日の集団討論では、ご自身はどのような役割を果たせたと思いますか。",
+        a:"〔司会、書記、時間係、役割なし〕として参加しました。意識したのは、〔出た意見を整理する、まだ話していない方に声をかける、など実際にしたこと〕です。結論をまとめる段階で、〔良かった点〕につながったと思います。一方で、〔足りなかった点〕は反省しています。仕事の打合せでも、同じ点に気をつけたいと考えています。",
+        pt:"集団討論（1月23日）の帰り道に、メモを残しておきます。良かった点と反省を一つずつ。ほかの受験者の悪口は言わない。",
+        memo:"討論のテーマ／自分の役割／できたこと／反省" },
+      { k:"f5",
+        p:2,
+        q:"希望しない部署や、現場のない部署に配属されたら、どうしますか。",
+        a:"どの部署でも取り組みます。市の仕事はどれも、市民の暮らしにつながっていると考えています。現場のない部署でも、段取りや関係者との調整といった経験は活かせると思います。いろいろな部署を経験することが、市全体を理解することにつながると、前向きに考えています。",
+        pt:"一言目で「取り組みます」。" },
+      { k:"f6",
+        p:1,
+        q:"災害のときは夜間や休日も呼び出しがあります。市外から、参集できますか。",
+        a:"はい、参集します。自宅からは〔電車・車・自転車〕で〔　〕分ほどです。電車が止まった場合に備えて、〔自転車や徒歩など〕での経路と時間も確かめてあります。〔家族にも話してあります。〕災害のときに動くことは、土木職の大事な役割だと理解しています。",
+        pt:"市外に住んでいるので、必ず聞かれると思って準備します。「たぶん大丈夫です」ではなく、時間と経路で答えます。実際に一度、電車以外の経路をたどっておくと確実です。",
+        memo:"電車／電車が止まったとき／夜間、のそれぞれの経路と時間" },
+      { k:"f7",
+        p:2,
+        q:"10年後、東大阪市役所でどうなっていたいですか。",
+        a:"最初の数年は、市の仕事の進め方を一から身につけます。そのうえで、工事の監督や占用の審査など、現場の経験を活かせる仕事で、早く戦力になりたいと考えています。10年後には、後輩に教えられる立場になり、老朽化対策や災害への備えで、中心になって動ける職員になっていたいと考えています。",
+        pt:"学ぶ → 戦力になる → 教える側になる、の順で話します。" },
+      { k:"f8",
+        p:2,
+        q:"今回は複数の方が受験されています。その中で、あなたを採用する理由は何だと思いますか。",
+        a:"他の方のことは存じませんので、自分のことをお話しします。一つ目は、確認を怠らず、最後まで責任を持ってやり遂げる姿勢です。二つ目は、道路の管理者に申請する側と、実際に施工する側の両方を経験していることです。市が審査し監督する仕事を、相手の立場から理解しています。三つ目は、道路と給排水の両方の現場を知っていることです。道路も上下水道も担う東大阪市で、部署をまたいで役に立てると考えています。",
+        pt:"ほかの受験者と比べない。自分の柱を三つ、短く言い直します。" },
+      { k:"f9",
+        p:3,
+        q:"ご自身に足りないと思うところは何ですか。",
+        a:"行政の仕事の経験がないことです。設計や積算、予算や契約の仕組み、条例などは、これから学ばなければなりません。また、これまでは一つの現場に集中する仕事でしたので、まち全体を見て優先順位を考える視点も、これから身につける必要があると考えています。入庁までにできる勉強は、進めておきます。",
+        pt:"足りない点を認めたうえで、どう埋めるかを言います。" }
+    ]},
+  { id:"g", time:"7 締め", title:"逆質問・最後に一言",
+    lead:"短く、前向きに終えます。",
+    items:[
+      { k:"g1",
+        p:1,
+        q:"最後に、何か質問はありますか。",
+        a:"一点、伺ってもよろしいでしょうか。入庁までの期間に、勉強しておくべきことや、目を通しておくべき資料があれば、教えていただけますか。（お答えをいただいたら）ありがとうございます。入庁までに、しっかり準備しておきます。",
+        pt:"下の例から2つ選んでおき、聞くのは1つ。面接の中ですでに答えが出たものは聞かない。部長級や市長など役職の高い方がいるときは「市の方向性」から、人事の方が中心のときは「入庁までの準備」「入庁後の仕事」から選ぶと自然です。",
+        next:"面接の中で答えが出ていた場合は、「先ほどのお話でよく分かりました。入庁までに勉強しておきます」で終えて構いません。",
+        more:[{"t":"入庁までの準備","list":["入庁までの期間に、勉強しておくべきことや、目を通しておくべき資料があれば教えていただけますか。","設計や積算の経験がありません。入庁までに、どのような勉強から始めるのがよいでしょうか。","入庁までに、市内で見ておいたほうがよい場所や施設があれば教えていただけますか。"]},{"t":"入庁後の仕事","list":["民間から入庁された技術職の方が、最初に戸惑われるのはどのような点でしょうか。今のうちから心構えをしておきたいと考えています。","入庁後、最初の1年で身につけておいてほしいことは何でしょうか。","入庁後は、先輩の方について現場を回りながら仕事を覚えていく形になるのでしょうか。","土木職の方は、現場に出る仕事と、庁内での仕事の割合は、おおよそどのくらいでしょうか。"]},{"t":"求められる姿勢","list":["東大阪市の技術職として、いちばん大切にしてほしい姿勢は何でしょうか。","施工する側の経験がある職員に、特に期待されることがあれば教えてください。","市民の方から土木の担当に寄せられる声で、多いのはどのようなものでしょうか。"]},{"t":"市の方向性（役職の高い方がいるとき）","list":["土木の分野で、これから特に力を入れていかれることを伺えますか。","災害への備えとして、技術職の職員に日頃から求められていることは何でしょうか。","限られた財源の中でインフラを維持していくうえで、技術職の職員に期待されている役割を伺えますか。"]},{"t":"答えをいただいたあとの一言","list":["ありがとうございます。入庁までに、〜から準備を始めます。","ありがとうございます。その点を意識して、仕事に取り組みます。"]},{"t":"聞かないほうがよい質問","list":["給与、手当、残業、休暇、配属の希望（条件の話は、採用が決まってから確かめられます）","採用人数や勤務時間など、募集要項や市のサイトを見れば分かること","「私の評価はどうでしたか」など、合否に関わること","市への要望や苦情に聞こえること（住んでいる立場からの不満など）","「特にありません」だけで終えること（聞くことがなければ、意欲を一言伝えて終える）"]}] },
+      { k:"g2",
+        p:1,
+        q:"最後に、言い残したことや伝えたいことがあれば、どうぞ。",
+        a:"本日はありがとうございました。現場で施工と申請の両方を経験してきた者として、東大阪市の道路や上下水道を、つくるところから維持管理まで長く支えたいと考えています。入庁後は一から学ぶ姿勢で、確認を怠らず、最後まで責任を持って仕事に取り組みます。よろしくお願いいたします。",
+        pt:"30秒以内。面接の中でうまく答えられなかった質問があれば、「先ほどの〜のご質問ですが、一点補足させてください」と、ここで一つだけ補えます。" }
+    ]}
+];
+
+// [見出し, 内容, 出典URL, 出典名]
+var FACTS = [
+  ["人口・世帯","約47万8千人・約25万6千世帯（令和8年2月末）。減少が続く。面積61.78km²","https://www.city.higashiosaka.lg.jp/","市サイトの「人口」"],
+  ["市の位置づけ","中核市（2005年に移行）。第3次総合計画（令和3〜12年度）は「つくる・つながる・ひびきあう－感動創造都市 東大阪－」。重点は、若者・子育て世代に選ばれるまち、高齢者が活躍するまち、人が集まり活気あふれるまち","https://www.city.higashiosaka.lg.jp/","市サイトの「総合計画」"],
+  ["ものづくり","製造業の事業所は5,564（2021年）。事業所が4,000以上ある都市の中で、密度は全国1位とされる","https://www.city.higashiosaka.lg.jp/","市サイトの産業の統計"],
+  ["水道","市が単独で経営。法定耐用年数を超えた管は約40.7％、管の耐震管率は約19.4％、基幹管路の耐震適合率は約55.8％（令和6年度決算）。料金は令和7年10月に改定","https://www.city.higashiosaka.lg.jp/cmsfiles/contents/0000030/30871/saihensuishin.pdf","市の水道の資料（PDF）"],
+  ["下水道・浸水","合流式が中心。寝屋川流域は、府と流域の市が総合的な治水対策を進める区域","https://www.city.higashiosaka.lg.jp/","市の上下水道局のサイト"],
+  ["橋","329橋を対象に長寿命化修繕計画（令和4年3月）。壊れる前に直す予防保全が柱","https://www.city.higashiosaka.lg.jp/0000032876.html","橋梁長寿命化修繕計画"],
+  ["道路の管理","道路管理課が、占用の許可、工事の施行承認（道路法第24条）、境界の明示などを担当","https://www.city.higashiosaka.lg.jp/0000022628.html","道路管理課のページ"],
+  ["地震","生駒断層帯の地震で最大震度7、南海トラフ地震で震度6弱の想定（国土強靱化地域計画）","https://www.city.higashiosaka.lg.jp/cmsfiles/contents/0000026/26926/zenntaibann.pdf","国土強靱化地域計画（PDF）"],
+  ["大阪モノレール延伸","門真市〜瓜生堂の約8.9km。開業目標は2033年度と報じられている。市内の駅は鴻池新田・荒本・瓜生堂（いずれも仮称）","https://www.city.higashiosaka.lg.jp/","市・大阪府のモノレール延伸のページ"],
+  ["予算","令和8年度の一般会計は約2,410億円、うち土木費は約198億円","https://www.city.higashiosaka.lg.jp/0000044300.html","市政だより"],
+  ["求める職員像","情熱を持ち新しい時代に対応／市民とともにまちづくり／高い倫理意識で信頼される／目的と目標を明確にしリーダーシップ","https://www.city.higashiosaka.lg.jp/0000000149.html","求める職員像"]
+];
+
+/* ===================== 保存 ===================== */
+var KEY = 'higashiosaka-mensetsu-v1';
+var st = { chk:{}, memo:{} };
+try{
+  var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if(raw && typeof raw === 'object'){
+    if(raw.chk && typeof raw.chk === 'object') st.chk = raw.chk;
+    if(raw.memo && typeof raw.memo === 'object') st.memo = raw.memo;
+  }
+}catch(e){ /* 読めなくても動く */ }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){ /* 保存できなくても動く */ } }
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+
+// 〔 〕で囲まれた部分（本人が置き換える箇所）に印を付けて入れる
+function fillMarked(node, text){
+  var re = /〔[^〔〕]*(?:〔[^〔〕]*〕[^〔〕]*)*〕/g, last = 0, m;
+  while((m = re.exec(text))){
+    if(m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+    node.appendChild(el('mark', null, m[0]));
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+}
+function answerLabel(text){
+  var n = text.replace(/[〔〕（）]/g, '').length;
+  if(n < 60) return '回答例';
+  var chars = Math.round(n / 10) * 10;
+  return '回答例（約' + chars + '字・' + Math.round(n / 5 / 5) * 5 + '秒前後）';
+}
+var PRI = { 1:['◎ 必ず準備','p1'], 2:['○ 聞かれやすい','p2'], 3:['△ 念のため','p3'] };
+
+/* ===================== 描画 ===================== */
+var main = $('main'), tocList = $('tocList');
+var total = 0, nMust = 0, seq = 0;
+DATA.forEach(function(sec){
+  var li = el('li'), a = el('a');
+  a.href = '#ch-' + sec.id;
+  a.appendChild(el('span', 'toc-no', sec.time));
+  a.appendChild(document.createTextNode(sec.title));
+  a.appendChild(el('span', 'toc-n', sec.items.length + '問'));
+  li.appendChild(a); tocList.appendChild(li);
+
+  var wrap = el('section'); wrap.setAttribute('data-sec', sec.id);
+  var ch = el('div', 'chapter'); ch.id = 'ch-' + sec.id;
+  ch.appendChild(el('span', 'ch-no', sec.time));
+  ch.appendChild(el('h2', null, sec.title));
+  wrap.appendChild(ch);
+  wrap.appendChild(el('p', 'ch-lead', sec.lead));
+
+  sec.items.forEach(function(it){
+    total++; seq++; if(it.p === 1) nMust++;
+    var d = el('details', 'qa'); d.setAttribute('data-p', it.p); d.setAttribute('data-k', it.k);
+    var s = el('summary');
+    s.appendChild(el('span', 'qno', ('0' + seq).slice(-2)));
+    s.appendChild(el('span', 'qtext', it.q));
+    s.appendChild(el('span', 'pri ' + PRI[it.p][1], PRI[it.p][0].slice(0, 1)));
+    s.appendChild(el('span', 'chev', '▶'));
+    d.appendChild(s);
+
+    var b = el('div', 'qbody');
+    b.appendChild(el('div', 'lbl', answerLabel(it.a) + '｜' + PRI[it.p][0]));
+    var ans = el('p', 'ans'); fillMarked(ans, it.a); b.appendChild(ans);
+    b.appendChild(el('div', 'lbl', 'ポイント'));
+    b.appendChild(el('p', 'pt', it.pt));
+    if(it.next){
+      b.appendChild(el('div', 'lbl', '次に来そうな質問'));
+      b.appendChild(el('p', 'next', it.next));
+    }
+    if(it.more){
+      it.more.forEach(function(g){
+        b.appendChild(el('div', 'lbl', g.t));
+        var ul = el('ul', 'more');
+        g.list.forEach(function(t){ ul.appendChild(el('li', null, t)); });
+        b.appendChild(ul);
+      });
+    }
+    if(it.fix){
+      var fx = el('div', 'fix'); fx.appendChild(el('b', null, '事実に合わせて直す')); fx.appendChild(document.createTextNode('／' + it.fix));
+      b.appendChild(fx);
+    }
+    if(it.memo){
+      var mw = el('div', 'memo');
+      var lab = el('label', null, '自分メモ：' + it.memo); lab.setAttribute('for', 'memo-' + it.k);
+      var ta = el('textarea'); ta.id = 'memo-' + it.k; ta.setAttribute('data-memo', it.k);
+      ta.placeholder = '〔 〕に入れる自分の事実を書いておく';
+      mw.appendChild(lab); mw.appendChild(ta);
+      mw.appendChild(el('div', 'memo-note', 'この端末の中だけに保存されます（どこにも送信されません）'));
+      b.appendChild(mw);
+    }
+    var done = el('label', 'done');
+    var c = el('input', 'chk'); c.type = 'checkbox'; c.setAttribute('data-k', it.k);
+    done.appendChild(c); done.appendChild(document.createTextNode('声に出して言えた'));
+    b.appendChild(done);
+    d.appendChild(b);
+    wrap.appendChild(d);
+  });
+  var back = el('p', 'back-to-toc'), ba = el('a', null, '▲ 目次へ戻る'); ba.href = '#toc'; back.appendChild(ba);
+  wrap.appendChild(back);
+  main.appendChild(wrap);
+});
+$('metaCount').textContent = '全' + total + '問（◎ 必ず準備 ' + nMust + '問）';
+
+/* ===================== チェック・メモ・進捗 ===================== */
+// 目次の下に、問答以外の章も並べる
+[].forEach.call(document.querySelectorAll('.chapter[id]'), function(ch){
+  if(document.querySelector('#tocList a[href="#' + ch.id + '"]')) return;
+  var li = el('li'), a = el('a'); a.href = '#' + ch.id;
+  a.appendChild(el('span', 'toc-no', ch.querySelector('.ch-no').textContent));
+  a.appendChild(document.createTextNode(ch.querySelector('h2').textContent)); li.appendChild(a); tocList.appendChild(li);
+});
+
+var chks = document.querySelectorAll('.chk');
+var all = document.querySelectorAll('details.qa');
+function update(){
+  var n = 0;
+  Array.prototype.forEach.call(chks, function(c){ if(c.checked) n++; });
+  $('count').textContent = n + ' / ' + chks.length;
+  $('fill').style.width = (chks.length ? n / chks.length * 100 : 0) + '%';
+}
+Array.prototype.forEach.call(chks, function(c){
+  var k = c.getAttribute('data-k');
+  if(st.chk[k]) c.checked = true;
+  c.addEventListener('change', function(){
+    if(c.checked) st.chk[k] = true; else delete st.chk[k];
+    save(); update();
+  });
+});
+update();
+
+function fit(ta){ if(ta.offsetParent === null) return; ta.style.height = 'auto'; ta.style.height = Math.max(92, ta.scrollHeight + 2) + 'px'; }
+Array.prototype.forEach.call(document.querySelectorAll('textarea[data-memo]'), function(ta){
+  var k = ta.getAttribute('data-memo');
+  if(typeof st.memo[k] === 'string') ta.value = st.memo[k];
+  ta.addEventListener('input', function(){ st.memo[k] = ta.value; save(); fit(ta); });
+});
+Array.prototype.forEach.call(all, function(d){
+  d.addEventListener('toggle', function(){
+    if(d.open) Array.prototype.forEach.call(d.querySelectorAll('textarea[data-memo]'), fit);
+  });
+});
+
+var btnAll = $('toggleAll');
+btnAll.addEventListener('click', function(){
+  var open = btnAll.textContent.indexOf('開く') !== -1;
+  Array.prototype.forEach.call(all, function(d){ if(!d.hidden) d.open = open; });
+  btnAll.textContent = open ? 'すべて閉じる' : 'すべて開く';
+});
+window.addEventListener('beforeprint', function(){ Array.prototype.forEach.call(all, function(d){ if(!d.hidden) d.open = true; }); });
+
+/* ===================== 絞り込み ===================== */
+var filterBtns = document.querySelectorAll('.filter button');
+function applyFilter(f){
+  var shown = 0;
+  Array.prototype.forEach.call(all, function(d){
+    var show = true;
+    if(f === '1') show = d.getAttribute('data-p') === '1';
+    else if(f === 'todo') show = !st.chk[d.getAttribute('data-k')];
+    d.hidden = !show;
+    if(show) shown++;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#main section'), function(sec){
+    sec.hidden = !sec.querySelector('details.qa:not([hidden])');
+  });
+  Array.prototype.forEach.call(filterBtns, function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+  var note = '';
+  if(f === '1') note = '◎ の' + shown + '問を表示しています。時間がない日は、この' + shown + '問だけ声に出してください。';
+  else if(f === 'todo') note = shown ? 'まだチェックが付いていない' + shown + '問を表示しています。' : 'すべての質問にチェックが付いています。';
+  else note = '◎ 必ず準備 ／ ○ 聞かれやすい ／ △ 念のため。全' + shown + '問です。';
+  $('filterNote').textContent = note;
+}
+Array.prototype.forEach.call(filterBtns, function(b){
+  b.addEventListener('click', function(){ applyFilter(b.getAttribute('data-f')); });
+});
+applyFilter('all');
+
+/* ===================== 市の数字 ===================== */
+FACTS.forEach(function(f, i){
+  var d = el('div', 'fact'); d.appendChild(el('b', null, f[0])); d.appendChild(el('p', null, f[1]));
+  var a = el('a', null, '確かめる場所：' + f[3]); a.href = f[2]; a.rel = 'noopener'; d.appendChild(a);
+  var lab = el('label', 'done'), c = el('input'); c.type = 'checkbox'; c.checked = !!st.chk['fact' + i];
+  c.addEventListener('change', function(){ if(c.checked) st.chk['fact' + i] = true; else delete st.chk['fact' + i]; save(); });
+  lab.appendChild(c); lab.appendChild(document.createTextNode('公式サイトで確かめた')); d.appendChild(lab);
+  $('factList').appendChild(d);
+});
+
+/* ===================== 模擬面接 ===================== */
+(function(){
+  var q = [], i = 0, t0 = 0, log = [], timer = null;
+  function pick(arr, n){ var a = arr.slice(), r = []; while(a.length && r.length < n) r.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); return r; }
+  function sec(id){ return DATA.filter(function(s){ return s.id === id; })[0].items; }
+  function by(id, k){ return sec(id).filter(function(x){ return x.k === k; })[0]; }
+  function build(){
+    var not = function(ks){ return function(x){ return ks.indexOf(x.k) === -1 && x.p < 3; }; };
+    return [by('b','b1'), by('a','a1')].concat(pick(sec('a').filter(not(['a1'])), 1), pick(sec('b').filter(not(['b1'])), 1), pick(sec('c').filter(not([])), 3), pick(sec('d').filter(not([])), 1), pick(sec('e').filter(not([])), 2), [by('f','f6')], [by('g','g1')]);
+  }
+  function mmss(ms){ var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function show(id){ ['mIntro','mRun','mDone'].forEach(function(x){ $(x).hidden = x !== id; }); }
+  function tick(){ var ms = Date.now() - t0; $('mTime').textContent = mmss(ms); $('mTime').className = ms > 75000 ? 'over' : ''; }
+  function ask(){
+    $('mNo').textContent = (i + 1) + ' / ' + q.length; $('mQ').textContent = q[i].q; $('mAns').hidden = true; $('mShow').textContent = '回答例を見る';
+    $('mNext').textContent = i === q.length - 1 ? '終える' : '次の質問へ'; t0 = Date.now(); tick();
+  }
+  function start(){ q = build(); i = 0; log = []; show('mRun'); ask(); clearInterval(timer); timer = setInterval(tick, 250); }
+  function finish(){
+    clearInterval(timer); show('mDone'); $('mList').textContent = '';
+    $('mSum').textContent = log.length ? log.length + '問に答えました。1問の平均は' + Math.round(log.reduce(function(a, x){ return a + x.ms; }, 0) / log.length / 1000) + '秒です。' : '答えた質問はありません。';
+    log.forEach(function(x){ $('mList').appendChild(el('li', null, x.q + '（' + mmss(x.ms) + (x.ms > 75000 ? '・長め' : x.ms < 15000 ? '・短め' : '') + '）')); });
+  }
+  $('mStart').addEventListener('click', start); $('mAgain').addEventListener('click', start); $('mStop').addEventListener('click', finish);
+  $('mShow').addEventListener('click', function(){ var a = $('mAns'); a.hidden = !a.hidden; a.textContent = ''; fillMarked(a, q[i].a); $('mShow').textContent = a.hidden ? '回答例を見る' : '回答例を閉じる'; });
+  $('mNext').addEventListener('click', function(){ log.push({ q:q[i].q, ms:Date.now() - t0 }); i++; if(i >= q.length) finish(); else ask(); });
+})();
+
+/* ===================== 目次ボタン ===================== */
+var fab = $('tocFab'), toc = $('toc'), ticking = false;
+function syncFab(){ ticking = false; fab.classList.toggle('show', window.scrollY > 360); }
+window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; window.requestAnimationFrame(syncFab); } }, {passive:true});
+fab.addEventListener('click', function(){ toc.scrollIntoView(); toc.setAttribute('tabindex','-1'); toc.focus({preventScroll:true}); });
+syncFab();
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+if(location.protocol === 'file:') return;
+if(!('serviceWorker' in navigator)) return;
+
+function showUpdateBanner(reg){
+  try{
+    if(document.getElementById('swUpdateBanner')) return;
+    var bar = document.createElement('div');
+    bar.id = 'swUpdateBanner';
+    bar.setAttribute('role','status');
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;'+
+      'display:flex;align-items:center;justify-content:space-between;gap:12px;'+
+      'background:#173630;color:#E8EDE7;'+
+      'font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;'+
+      'font-size:13px;line-height:1.6;'+
+      'padding:10px 14px calc(10px + env(safe-area-inset-bottom));'+
+      'box-shadow:0 -2px 12px rgba(0,0,0,.25)';
+    var txt = document.createElement('span');
+    txt.textContent = '新しい版があります';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '再読み込み';
+    btn.style.cssText = 'flex:none;min-height:36px;padding:6px 14px;border-radius:8px;'+
+      'border:1px solid #E8EDE7;background:transparent;color:#E8EDE7;font-size:13px;cursor:pointer';
+    btn.addEventListener('click', function(){
+      try{ if(reg.waiting){ reg.waiting.postMessage('SKIP_WAITING'); } }catch(e){}
+      bar.remove();
+    });
+    bar.appendChild(txt);
+    bar.appendChild(btn);
+    document.body.appendChild(bar);
+  }catch(e){ /* no-op */ }
+}
+
+try{
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').then(function(reg){
+      if(reg.waiting && navigator.serviceWorker.controller){ showUpdateBanner(reg); }
+      reg.addEventListener('updatefound', function(){
+        var nw = reg.installing;
+        if(!nw) return;
+        nw.addEventListener('statechange', function(){
+          if(nw.state === 'installed' && navigator.serviceWorker.controller){
+            showUpdateBanner(reg);
+          }
+        });
+      });
+    }).catch(function(){ /* SW登録に失敗してもアプリ本体は通常どおり動作する */ });
+
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+  });
+}catch(e){ /* no-op */ }
+})();
+</script>
+
+</body>
+</html>
