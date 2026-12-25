@@ -37,10 +37,24 @@ for (const [at, want] of [['2026-12-25T10:00:00+09:00', ['申込締切12日', 'S
 // 3. チェックとメモが保存され、柏原市ページの記録と混ざらない
 jobs.push(async () => {
   const p = await open('higashiosaka-mensetsu.html'); await p.evaluate(() => { document.querySelector('details.qa').open = true; });
-  await p.fill('#memo-a1', '現場'); await p.check('.chk >> nth=0'); await p.check('#factList input >> nth=0'); const saved = await p.evaluate(() => localStorage.getItem('higashiosaka-mensetsu-v1'));
+  await p.fill('details[data-k=a1] [data-my=tie]', '現場'); await p.check('.chk >> nth=0'); const saved = await p.evaluate(() => localStorage.getItem('higashiosaka-mensetsu-v1'));
   const c2 = await br.newContext(); await c2.addInitScript((v) => localStorage.setItem('higashiosaka-mensetsu-v1', v), saved); const p2 = await c2.newPage(); await p2.goto(U('higashiosaka-mensetsu.html'));
-  const r = await p2.evaluate(() => [document.getElementById('memo-a1').value, document.querySelector('.chk').checked, document.querySelector('#factList input').checked, document.getElementById('count').textContent, Object.keys(localStorage).join()]);
+  const r = await p2.evaluate(() => [document.querySelector('[data-my=tie]').value, document.querySelector('.chk').checked, /現場こともあり|現場/.test(document.querySelector('details[data-k=a1] .ans').textContent), document.getElementById('count').textContent, Object.keys(localStorage).join()]);
   if (r[0] !== '現場' || !r[1] || !r[2] || r[3] !== '1 / 62' || r[4] !== 'higashiosaka-mensetsu-v1') ng('保存 ' + JSON.stringify(r)); await p.context().close();
+});
+// 3b. 何も入れなくても答えが読める。入れると全部の答えに反映され、直した答えは模擬面接にも出て、元に戻せる。前に書いたメモは残る
+jobs.push(async () => {
+  const c = await br.newContext(); await c.addInitScript(() => localStorage.getItem('higashiosaka-mensetsu-v1') || localStorage.setItem('higashiosaka-mensetsu-v1', JSON.stringify({ chk: {}, memo: { c3: '前のメモ' } }))); const p = await c.newPage(); p.on('pageerror', (e) => ng(e.message)); p.on('dialog', (d) => d.accept()); await p.goto(U('higashiosaka-mensetsu.html'));
+  const all = () => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('details.qa')].map((d) => [d.dataset.k, d.querySelector('.ans').textContent]))), junk = (o, w) => { for (const [k, a] of Object.entries(o)) if (/\[\[|\]\]|\|\||[{}]|undefined|null|。。|、。|。、/.test(a) || a.length < 20) ng(`${w} ${k} ${a}`); };
+  let a = await all(); junk(a, '未入力'); const need = Object.keys(a).filter((k) => /〔/.test(a[k])).join(); if (need !== 'a2,a4,d3,d6,f1') ng('入力が要る答え ' + need); if (await p.inputValue('#memo-c3') !== '前のメモ') ng('前のメモが消えた');
+  const D = new Function('return ' + fs.readFileSync('higashiosaka-mensetsu.html', 'utf8').match(/var FIELDS = (\{[\s\S]*?\n\});/)[1])(), F = Object.keys(D).map((k) => [k, !!D[k].o, D[k].ph && D[k].ph.replace('例：', '')]);
+  await p.evaluate(() => document.querySelectorAll('details.qa').forEach((d) => { d.open = true; }));
+  for (const [k, s, ph] of F) { const i = p.locator(`[data-my=${k}]`); if (!(await i.count())) ng('入力欄がない ' + k); else if (s) await i.first().selectOption({ index: 1 }); else await i.first().fill(ph + '。'); }
+  a = await all(); junk(a, '入力後'); if (Object.values(a).some((x) => /〔/.test(x))) ng('入力後に空欄が残る'); if (SH) fs.writeFileSync(SH + '/answers.txt', Object.entries(a).map((x) => x.join(' ')).join('\n'));
+  if (!/電車で40分/.test(a.a4) || !/電車で40分/.test(a.f6) || !/自転車で60分/.test(a.f6)) ng('通勤が反映されない ' + a.f6); if (!/入力が終わりました/.test(await p.textContent('#mineCount'))) ng('入力数 ' + await p.textContent('#mineCount'));
+  const b1 = p.locator('details[data-k=b1]'); await b1.getByText('自分の言葉に直す', { exact: true }).click(); await b1.locator('.edit textarea').fill('山田です。<b>よろしく</b>'); await b1.getByText('保存する').click();
+  if (await b1.locator('.ans').textContent() !== '山田です。<b>よろしく</b>') ng('直した答え'); await p.click('#mStart'); await p.click('#mShow'); if (await p.textContent('#mAns') !== '山田です。<b>よろしく</b>') ng('模擬面接に直した答えが出ない ' + await p.textContent('#mAns'));
+  await b1.getByText('元の回答例に戻す').click(); if (!/建設会社/.test(await b1.locator('.ans').textContent())) ng('元に戻らない'); await c.close();
 });
 // 4. 模擬面接が最後まで動き、必ず出す質問が入る
 jobs.push(async () => {

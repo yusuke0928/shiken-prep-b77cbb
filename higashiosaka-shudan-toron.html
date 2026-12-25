@@ -257,7 +257,7 @@
   <p class="back-to-toc"><a href="#toc">▲ 目次へ戻る</a></p>
 
   <footer class="note">
-    議題と発言例は練習用の例で、市が公表しているものではありません。市に関する数字は、2026年12月に検索で見つけた市の資料などによります。確かめる場所は<a href="./higashiosaka-mensetsu.html#ch-facts">個別面接の「市の数字」</a>にあります。<br>
+    議題と発言例は練習用の例で、市が公表しているものではありません。市に関する数字は、2026年12月25日に市の公式サイトの資料などと照らし合わせたものです。出典は<a href="./higashiosaka-mensetsu.html#ch-facts">個別面接の「市の数字」</a>にあります。<br>
     <a href="https://www.city.higashiosaka.lg.jp/0000045533.html" rel="noopener">東大阪市 職員募集のページ</a>　／　<a href="./index.html">対策ハブへ戻る</a>
   </footer>
 
@@ -456,7 +456,7 @@ var DATA = [
         q:"古くなった公共施設を、今後どうしていくべきか。",
         a:"私は、建物ではなく「役割」を残す考え方がよいと思います。人口が減る中で、すべての建物を今の数のまま直し続けるのは難しいからです。たとえば、学校の空いた教室に、地域の集まりの場を入れれば、建物を減らしても役割は残せます。近くの施設が減る方には、移動の手段も合わせて考える必要があります。",
         pt:"「減らす」が先に出ると反発を生みます。「役割を残す」から入ります。",
-        more:[{"t":"話し合う点（この順で進めるとまとまりやすい）","list":["何のための施設か","残す・まとめる・やめるの基準","使っている人への影響と説明"]},{"t":"東大阪市に合わせるなら","list":["人口は減少傾向。市の人口は約47万8千人（令和8年2月末）"]},{"t":"土木職としての切り口","list":["建物の傷みと耐震の状況を、判断の材料にする","まとめた後の跡地の使い方と、そこまでの道"]},{"t":"出そうな反対意見と、返し方","list":["「近くにないと困る」→ 利用の実態を確かめ、移動の手段や出張の窓口で補う"]},{"t":"まとめの例","list":["使われ方と建物の傷みで基準を作り、役割を残しながらまとめ、使う人と早くから話し合う。"]}],
+        more:[{"t":"話し合う点（この順で進めるとまとまりやすい）","list":["何のための施設か","残す・まとめる・やめるの基準","使っている人への影響と説明"]},{"t":"東大阪市に合わせるなら","list":["市の人口は約47万8千人（令和8年2月末）。長く減ってきたが、近年は転入が転出を上回っている"]},{"t":"土木職としての切り口","list":["建物の傷みと耐震の状況を、判断の材料にする","まとめた後の跡地の使い方と、そこまでの道"]},{"t":"出そうな反対意見と、返し方","list":["「近くにないと困る」→ 利用の実態を確かめ、移動の手段や出張の窓口で補う"]},{"t":"まとめの例","list":["使われ方と建物の傷みで基準を作り、役割を残しながらまとめ、使う人と早くから話し合う。"]}],
         memo:"自分の意見を一文で" },
       { k:"s7",
         p:3,
@@ -616,7 +616,7 @@ $('metaCount').textContent = '全' + total + '問（◎ 必ず準備 ' + nMust +
   if(document.querySelector('#tocList a[href="#' + ch.id + '"]')) return;
   var li = el('li'), a = el('a'); a.href = '#' + ch.id;
   a.appendChild(el('span', 'toc-no', ch.querySelector('.ch-no').textContent));
-  a.appendChild(document.createTextNode(ch.querySelector('h2').textContent)); li.appendChild(a); tocList.appendChild(li);
+  a.appendChild(document.createTextNode(ch.querySelector('h2').textContent)); li.appendChild(a); if(ch.id === 'ch-mine') tocList.insertBefore(li, tocList.firstChild); else tocList.appendChild(li);
 });
 
 var chks = document.querySelectorAll('.chk');
